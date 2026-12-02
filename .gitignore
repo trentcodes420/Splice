@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+node_modules/
+dist/
+src-tauri/target/
+apps/desktop/src-tauri/target/
+.DS_Store
+*.part.mp4
+.runtime/
+data/
+*.sqlite
+.cursor/plans/

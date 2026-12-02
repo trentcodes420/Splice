@@ -1,0 +1,18 @@
+---
+description: Splice local editor constraints
+alwaysApply: true
+---
+
+# Splice
+
+Splice is a local-first gaming video editor. Original media is never modified. The canonical timeline is the source of truth, not the language model and not FFmpeg.
+
+- One application. Studio and Clips are timelines inside that project.
+- Use the project virtualenv at `worker/.venv` (Python 3.12). Do not install into or change the system Python.
+- Inference stays on this machine through Ollama or another local runtime. Do not add paid APIs, tokens, or telemetry.
+- Do not claim a model, modality, export, transcript, or publish worked unless the code recorded that it ran. Metadata from a URL is not a video analysis. A period from a tone is not speech. A native crash in a model child is a failed transcript, not a successful edit.
+- Keep measured facts separate from model interpretation. Style profiles change only through an explicit version bump. Long-form and short-form memory stay separate.
+- The model may emit validated editing operations only. It must not receive a shell or a raw subprocess.
+- Writes stay inside the application data directory or a path the user chose for export. Cache cleanup may delete only files this app created there.
+- Do not mark Premiere interchange as editable until a real Premiere import has been checked.
+- Unimplemented controls stay unlabeled as available features, or they say they are not implemented.
