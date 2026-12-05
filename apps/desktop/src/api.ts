@@ -29,6 +29,14 @@ export type Project = {
   id: string;
   name: string;
   game_name: string | null;
+  // Present on the project-list payload (home screen Recent table);
+  // media_bytes is the total size of media files still on disk, or
+  // null when the project has media records none of which can be sized.
+  created_at?: string;
+  updated_at?: string;
+  media_count?: number;
+  clips_count?: number;
+  media_bytes?: number | null;
   settings: { quality?: string; profile_id?: string; caption_scale?: number; preserve_silence?: boolean };
   media?: Media[];
   timeline?: Timeline | null;
@@ -94,8 +102,50 @@ export type Clip = {
   effects?: { id: string; type: string; start_ms: number; end_ms: number; scale?: number; factor?: number }[];
   gain_db?: number;
   transform?: { cx?: number; cy?: number; scale?: number };
-  style?: { font_size?: number; color?: string; outline?: number; fade?: boolean; margin_v?: number };
+  style?: { font_size?: number; font_family?: string; color?: string; outline?: number; fade?: boolean; margin_v?: number };
+  words?: { text: string; start_ms: number; end_ms: number }[];
 };
+
+export type FontFace = {
+  id: string;
+  family: string;
+  style: string;
+  path: string;
+  // Present on faces the worker merges from the font registry
+  // (bundled faces); plain system/user faces may omit them.
+  source?: string;
+  registry_id?: string;
+  registry_family?: string;
+  weights?: number | number[];
+  styles?: string[];
+  variable_axes?: { tag: string; min?: number; max?: number; default?: number }[];
+  categories?: string[];
+  license_type?: string;
+  verification_status?: string;
+};
+
+export type FontRegistryEntry = {
+  family: string;
+  registry_id: string;
+  source: string;
+  available_as_face: boolean;
+  detect_only: boolean;
+  verification_status: string;
+  license_type: string | null;
+  license_file: string | null;
+  redistribution_eligible: boolean;
+  weights: number[];
+  styles: string[];
+  variable_axes: { tag: string; min?: number; max?: number; default?: number }[];
+  categories: string[];
+  languages: string[];
+  file_path: string | null;
+  version: string | null;
+};
+
+export type EndChoice = "upload" | "premiere" | "render";
+
+export type ExportResult = { path: string; format: string; bytes: number };
 
 export type Render = { id: string; path: string; preset: string; label?: string | null; warnings: string[]; probe: Probe | null; created_at: string };
 
@@ -159,6 +209,15 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
 
 export const api = {
   health: () => request<Record<string, unknown>>("/health"),
+  fonts: () => request<FontFace[]>("/fonts"),
+  fontRegistry: () => request<FontRegistryEntry[]>("/fonts/registry"),
+  exportTimeline: (projectId: string, format: "premiere-xml" | "otio-json") =>
+    request<ExportResult>(`/projects/${projectId}/export`, { method: "POST", body: JSON.stringify({ format }) }),
+  importFonts: (paths: string[]) => request<FontFace[]>("/fonts", { method: "POST", body: JSON.stringify({ paths }) }),
+  fontFileUrl: async (id: string) => {
+    const current = await connect();
+    return `${current.base}/fonts/${id}/file?access_token=${encodeURIComponent(current.token)}`;
+  },
   models: () => request<{
     reachable: boolean;
     installed: { name: string; size: number }[];

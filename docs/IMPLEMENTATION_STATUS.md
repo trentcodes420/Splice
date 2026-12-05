@@ -56,11 +56,24 @@ No child died on this run, so the speech crash is not open for the editor proces
 
 The desktop UI was rebuilt around the same worker. At 1440×900 the media column is 260 px, the program monitor is 848 px wide, the assistant column is 320 px and full height, and the timeline is 366 px under the media and program columns. There is no horizontal page overflow at 1440, 1920, or 2560. Playback of the existing 100×180 export moved the program timecode to 00:00:02:17 and the picture changed with the file. The monitor still says that picture is from a previous export. Publish lists the clip duration presets and says uploading is not implemented. Storage shows the worker's data directory and free space, and says cleanup is not implemented. `tauri dev` started the native process and its worker answered `/health`, `/profiles`, `/projects`, and `/models`. The native window was not photographed; screen recording permission was off.
 
+The pinned FilmCraft CLI at `0b4de505` imported, placed, razored, and rendered `fixtures/session.mov` in a throwaway project; the 0.5 s frame is red (254, 0, 0) beside FFmpeg's (252, 0, 0). That run does not replace the worker: Splice's timeline stays the edit document.
+
+## Captions and fonts, checked on 1 December 2026
+
+`uv run pytest` in `worker/`: **34 passed**. The new test uses the spoken-gate word timings already recorded for `fixtures/spoken-gate.wav` (the 0–100, red 100–260, key 260–480, opens 480–840, the 840–1040, gate 1040–1300). It does not run Whisper again. Those words become one caption, the caption stores the six timings, and the ASS file names Helvetica and writes `\kf` durations 10, 16, 22, 36, 20, and 26 centiseconds. The render command points `fontsdir` at a copy of `Helvetica.ttc`. A caption whose family is `Not A Real Font` raises `font Not A Real Font is not installed` before FFmpeg runs. `fixtures/session.mov` is still a picture fixture, not a transcript.
+
+`GET /fonts` reads the name table of `.ttf`, `.otf`, and `.ttc` files under `/System/Library/Fonts`, `/Library/Fonts`, and `~/Library/Fonts`. On this Mac that catalog has 808 faces, including Helvetica Regular from `/System/Library/Fonts/Helvetica.ttc`. A font file outside those directories is copied into the application data directory. A file already in one of them is referenced. The Text tab lists those families and writes `font_family` through `UpdateCaption`. `npx tsc --noEmit` in `apps/desktop` passed. The desktop window was not opened for this slice, so the tab was not clicked.
+
+The quality control starts at Maximum. Loading the model list does not move it to Fast. A saved project quality is left as stored.
+
 ## Not implemented or not verified
 
 - Premiere XML, OpenTimelineIO, and UXP. Premiere Pro 2026 is installed on this Mac. No export was opened in it.
 - Moving a whole clip to a new time. Edge trim, split, ripple delete, markers, and track hide, mute, solo, and lock are wired to the timeline document.
 - Silero, pyannote, YAMNet, CLAP, SAM 2, MediaPipe, and Demucs are not installed. Speech activity remains FFmpeg silence detection.
+- Reference-style transfer is not implemented. A measured profile can still be blended by category.
+- Pop, bounce, and shake caption motion are not implemented. Karaoke highlighting is the caption animation that the renderer writes.
+- Live audio meters are not implemented.
 - Vision uses still frames through `qwen3-vl:8b` when a Professional or Maximum edit runs and the model is up. Native video input was not verified.
 - A proxy file is created only for media longer than 10 minutes or taller than 1080p. The test suite did not render one.
 - Creative quality on real gaming footage was not measured. Synthetic color bars only prove the mechanics.

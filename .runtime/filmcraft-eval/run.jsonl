@@ -1,0 +1,5 @@
+{"id":"file.newProject","line":1,"ok":true,"result":{"name":"splice-gate","revision":2}}
+{"id":"file.import","line":2,"ok":true,"result":{"errors":[],"items":[1]}}
+{"id":"file.newSequence","line":3,"ok":true,"result":{"sequence":4}}
+{"id":"timeline.place","line":4,"ok":true,"result":{"clips":[6,7]}}
+{"id":"timeline.razor","line":5,"ok":true,"result":{"cuts":1}}

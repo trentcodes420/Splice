@@ -1,11 +1,14 @@
 from __future__ import annotations
 
+import copy
 import json
+import struct
 from pathlib import Path
 
 import httpx
 import pytest
 
+from splice import fonts as fonts_mod
 from splice.clips import apply_model_decisions, propose_windows
 from splice.db import DB
 from splice.jobs import recover_jobs
@@ -24,7 +27,7 @@ from splice.planner import (
 from splice.security import assert_under, validate_public_url
 from splice.services import Library
 from splice.style import add_reference_measurement, blend_profiles, profile_from_analysis, starters
-from splice.render import _ass
+from splice.render import _ass, build_command
 from splice.timeline import apply_operation, build_timeline, timeline_duration_ms
 from tests.factory import color_video, corner_video, pixel
 
@@ -559,3 +562,95 @@ def test_unknown_game_is_just_a_label(library, tmp_path):
     result = library.edit(project["id"], "", "starter-minimal", "fast", lambda *_: None, None)
     assert result["models"]["director"] is None
     assert project["game_name"] == "A game that does not exist"
+
+
+SPOKEN_GATE_WORDS = [
+    {"text": "the", "start_ms": 0, "end_ms": 100},
+    {"text": "red", "start_ms": 100, "end_ms": 260},
+    {"text": "key", "start_ms": 260, "end_ms": 480},
+    {"text": "opens", "start_ms": 480, "end_ms": 840},
+    {"text": "the", "start_ms": 840, "end_ms": 1040},
+    {"text": "gate", "start_ms": 1040, "end_ms": 1300},
+]
+
+
+def test_spoken_gate_captions_keep_word_times_and_the_named_font(tmp_path):
+    analysis = {"speech": {"words": SPOKEN_GATE_WORDS}}
+    placed = place_captions(analysis, [(0, 1630)], {"enabled": True, "font_family": "Helvetica"}, 1)
+    assert len(placed) == 1
+    assert placed[0]["text"] == "the red key opens the gate"
+    assert placed[0]["words"] == SPOKEN_GATE_WORDS
+    assert placed[0]["style"]["font_family"] == "Helvetica"
+    one_word = place_captions(analysis, [(0, 1630)], {"enabled": True, "grouping": "word"}, 1)
+    assert [item["text"] for item in one_word] == ["the", "red", "key", "opens", "the", "gate"]
+    assert place_captions({"speech": {"words": []}}, [(0, 1630)], {"enabled": True}, 1) == []
+
+    face = fonts_mod.find_face("Helvetica")
+    assert face is not None
+    ass = _ass([{**placed[0], "_font": face}], 320, 180)
+    assert "Helvetica" in ass
+    assert r"{\kf10}the" in ass
+    assert r"{\kf16}red" in ass
+    assert r"{\kf22}key" in ass
+    assert r"{\kf36}opens" in ass
+    assert r"{\kf20}the" in ass
+    assert r"{\kf26}gate" in ass
+    injected = _ass([{**placed[0], "words": [{"text": "{an8}", "start_ms": 0, "end_ms": 100}], "_font": face}], 320, 180)
+    assert "{an8}" not in injected
+    assert "(an8)" in injected
+
+    media = {"id": "m1", "probe": {"width": 320, "height": 180, "fps_num": 25, "fps_den": 1, "audio_codec": "aac", "duration_ms": 1630}}
+    document = build_timeline(
+        media,
+        {"keep": [[0, 1630]], "zooms": [], "effects": [], "sounds": [], "removes": [], "captions": placed, "target_lufs": -16},
+    )
+    clip_id = placed[0]["id"]
+    split = apply_operation(document, {"type": "SplitCaption", "start_ms": 480, "params": {"clip_id": clip_id}})
+    captions = next(item for item in split["tracks"] if item["kind"] == "captions")["clips"]
+    assert [item["text"] for item in captions] == ["the red key", "opens the gate"]
+    merged = apply_operation(split, {"type": "MergeCaptions", "params": {"clip_ids": [item["id"] for item in captions]}})
+    restored = next(item for item in merged["tracks"] if item["kind"] == "captions")["clips"]
+    assert len(restored) == 1
+    assert restored[0]["text"] == "the red key opens the gate"
+    assert restored[0]["words"][-1]["text"] == "gate"
+
+    rendered, _graph, ass_path, _warnings = build_command(
+        document,
+        {"m1": {"path": "unused.mov", "probe": {}}},
+        tmp_path / "ok.mp4",
+        None,
+        "preview",
+    )
+    written = ass_path.read_text(encoding="utf-8")
+    assert "Helvetica" in written
+    assert r"{\kf26}gate" in written
+    assert "fontsdir=" in " ".join(rendered)
+    assert (tmp_path / "ok.fonts").is_dir()
+
+    missing = copy.deepcopy(document)
+    next(item for item in missing["tracks"] if item["kind"] == "captions")["clips"][0]["style"]["font_family"] = "Not A Real Font"
+    with pytest.raises(ValueError, match="font Not A Real Font is not installed"):
+        build_command(missing, {"m1": {"path": "unused.mov", "probe": {}}}, tmp_path / "out.mp4", None, "preview")
+
+
+def test_font_import_copies_a_folder_outside_the_catalog(tmp_path):
+    source = tmp_path / "Custom.ttf"
+    _write_font(source, "Splice Test", "Regular")
+    data = tmp_path / "data"
+    imported = fonts_mod.import_fonts([str(source)], data)
+    assert any(item["family"] == "Splice Test" and item["style"] == "Regular" for item in imported)
+    assert (data / "fonts" / "Custom.ttf").is_file()
+    names = {item.name for item in (data / "fonts").iterdir()}
+    fonts_mod.import_fonts(["/System/Library/Fonts/Helvetica.ttc"], data)
+    assert {item.name for item in (data / "fonts").iterdir()} == names
+
+
+def _write_font(path: Path, family: str, style: str) -> None:
+    family_bytes = family.encode("utf-16-be")
+    style_bytes = style.encode("utf-16-be")
+    records = struct.pack(">HHHHHH", 3, 1, 0x409, 1, len(family_bytes), 0)
+    records += struct.pack(">HHHHHH", 3, 1, 0x409, 2, len(style_bytes), len(family_bytes))
+    name = struct.pack(">HHH", 0, 2, 6 + len(records)) + records + family_bytes + style_bytes
+    directory = b"name" + struct.pack(">III", 0, 28, len(name))
+    header = struct.pack(">IHHHH", 0x00010000, 1, 0, 0, 0)
+    path.write_bytes(header + directory + name)

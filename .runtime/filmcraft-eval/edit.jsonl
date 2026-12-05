@@ -1,0 +1,5 @@
+{"id":"file.newProject","params":{"name":"splice-gate"}}
+{"id":"file.import","params":{"paths":["/Users/trentotten/Splice./fixtures/session.mov"]}}
+{"id":"file.newSequence","params":{"name":"session","width":320,"height":180,"fps":25,"video":1,"audio":1}}
+{"id":"timeline.place","params":{"item":1,"track":"V1","audioTrack":"A1","time":0,"video":true,"audio":true}}
+{"id":"timeline.razor","params":{"seconds":4,"track":"V1"}}

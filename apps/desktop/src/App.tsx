@@ -1,21 +1,25 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Brain, Clapperboard, Cpu, Eye, Film, HardDrive, Palette, Plus, Settings, Share2 } from "lucide-react";
-import { api, connect, fpsOf, renderRevision, type Job, type Media, type Profile, type Project, type Render, type Timeline } from "./api";
+import { api, connect, fpsOf, renderRevision, type FontFace, type Job, type Media, type Profile, type Project, type Render, type Timeline } from "./api";
 import { Assistant, type Turn } from "./ui/assistant";
+import { ClipMixer, MarkerList, MediaInfo, MeterColumn, PanelNote, ToolWell, type EditTool } from "./ui/dock";
 import { Inspector } from "./ui/inspector";
 import { choosePaths, inTauri, listenDrops, listenMenu } from "./ui/import";
-import { clamp, Gutter, Pane, usePaneLayout } from "./ui/layout";
 import { MediaBin } from "./ui/media-bin";
 import { Monitor, type MonitorHandle } from "./ui/monitor";
+import { FontBrowser } from "./ui/font-browser";
+import { HomeScreen } from "./ui/home";
 import { ClipsPage, EnginePage, MemoryPage, PublishPage, SettingsPage, StoragePage, StylesPage, timelineDuration, VisionPage } from "./ui/pages";
 import { EmptyTimeline, TimelineView } from "./ui/timeline-view";
 import "./styles.css";
 
 type Workspace = "edit" | "clips" | "styles" | "memory" | "vision" | "publish" | "storage" | "engine" | "settings";
-type RightTab = "assistant" | "inspector" | "effects";
+type SourceTab = "source" | "controls" | "mixer" | "metadata";
+type ProjectTab = "project" | "browser" | "libraries" | "info" | "effects" | "markers" | "history";
+type SideTab = "properties" | "graphics" | "text" | "assistant";
 
 const WORKSPACES: { id: Workspace; label: string; icon: typeof Clapperboard }[] = [
-  { id: "edit", label: "Studio", icon: Clapperboard },
+  { id: "edit", label: "Editing", icon: Clapperboard },
   { id: "clips", label: "Clips", icon: Film },
   { id: "styles", label: "Styles", icon: Palette },
   { id: "memory", label: "Memory", icon: Brain },
@@ -28,11 +32,12 @@ const WORKSPACES: { id: Workspace; label: string; icon: typeof Clapperboard }[] 
 
 export default function App() {
   const [ready, setReady] = useState("Connecting to the local worker");
+  const [view, setView] = useState<"home" | "studio">("home");
   const [workspace, setWorkspace] = useState<Workspace>("edit");
   const [projects, setProjects] = useState<Project[]>([]);
   const [project, setProject] = useState<Project | null>(null);
   const [profiles, setProfiles] = useState<Profile[]>([]);
-  const [quality, setQuality] = useState("fast");
+  const [quality, setQuality] = useState("maximum");
   const [profileId, setProfileId] = useState("starter-funny");
   const [pathText, setPathText] = useState("");
   const [instruction, setInstruction] = useState("Cut the dead air and keep the joke.");
@@ -43,6 +48,7 @@ export default function App() {
   const [job, setJob] = useState<Job | null>(null);
   const [error, setError] = useState("");
   const [models, setModels] = useState<Awaited<ReturnType<typeof api.models>> | null>(null);
+  const [fonts, setFonts] = useState<FontFace[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [health, setHealth] = useState<Record<string, unknown> | null>(null);
   const [peaks, setPeaks] = useState<Record<string, number[]>>({});
@@ -51,21 +57,15 @@ export default function App() {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [sourceMarks, setSourceMarks] = useState<{ inMs: number | null; outMs: number | null }>({ inMs: null, outMs: null });
   const [playing, setPlaying] = useState(false);
-  const [layout, setLayout] = usePaneLayout("studio");
-  const [monitorMode, setMonitorMode] = useState<"program" | "dual">("program");
-  const [rightTab, setRightTab] = useState<RightTab>("assistant");
-  const [viewport, setViewport] = useState(() => window.innerWidth);
-  useEffect(() => {
-    const onResize = () => setViewport(window.innerWidth);
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
+  const [editTool, setEditTool] = useState<EditTool>("select");
+  const [sourceTab, setSourceTab] = useState<SourceTab>("source");
+  const [projectTab, setProjectTab] = useState<ProjectTab>("project");
+  const [sideTab, setSideTab] = useState<SideTab>("properties");
   const programTransport = useRef<MonitorHandle | null>(null);
   const setProgramTransport = useCallback((handle: MonitorHandle | null) => {
     programTransport.current = handle;
   }, []);
   const playheadRef = useRef(0);
-  const dragOrigin = useRef(0);
   playheadRef.current = playheadMs;
 
   const refresh = useCallback(async (id?: string) => {
@@ -92,6 +92,7 @@ export default function App() {
             setProfiles(await api.profiles());
             setProjects(await api.projects());
             setModels(await api.models());
+            setFonts(await api.fonts());
             setReady("");
             return;
           } catch {
@@ -148,6 +149,14 @@ export default function App() {
     await refresh(project.id);
     return updated;
   }, [project, refresh]);
+
+  const runOperate = useCallback(async (body: Record<string, unknown>) => {
+    try {
+      return await operate(body);
+    } catch (exc) {
+      setError(exc instanceof Error ? exc.message : "The operation failed");
+    }
+  }, [operate]);
 
   const undo = useCallback(async () => {
     if (!project) return;
@@ -262,10 +271,11 @@ export default function App() {
 
   async function openProject(id: string) {
     const full = await api.project(id);
+    setView("studio");
     setProject(full);
     setJobs(await api.jobs(id));
     setProfileId(full.settings.profile_id || "starter-funny");
-    setQuality(full.settings.quality || "fast");
+    setQuality(full.settings.quality || "maximum");
     const render = full.renders?.[0] || null;
     setProgramRender(render);
     setProgramUrl(render ? await api.fileUrl("renders", render.id) : "");
@@ -348,7 +358,6 @@ export default function App() {
     });
   }
 
-  const fitted = fittedPanes(layout, viewport);
   const stale = programNote(timeline, programRender, duration);
   const profile = profiles.find((item) => item.id === profileId);
   const durations = Object.fromEntries((project?.media || []).map((item) => [item.id, item.probe.duration_ms || 1]));
@@ -382,10 +391,33 @@ export default function App() {
     </div>
   );
 
+  if (view === "home") {
+    return (
+      <div className="app home-app">
+        <HomeScreen
+          projects={projects}
+          profiles={profiles}
+          health={health}
+          onOpen={(id) => void openProject(id).catch((exc: Error) => setError(exc.message))}
+          onCreate={() => void createProject().catch((exc: Error) => setError(exc.message))}
+          onBrowseStyles={() => {
+            setView("studio");
+            setWorkspace("styles");
+          }}
+        />
+        <footer className="status">
+          <span>{projects.length ? `${projects.length} project${projects.length === 1 ? "" : "s"}` : "No projects"}</span>
+          <span>{project ? `Last open: ${project.name}` : "Home"}</span>
+          {error && <span className="error">{error}</span>}
+        </footer>
+      </div>
+    );
+  }
+
   return (
     <div className="app">
       <header className="top">
-        <div className="brand">splice.</div>
+        <button type="button" className="brand brand-button" title="Home" onClick={() => setView("home")}>splice.</button>
         <select aria-label="Project" value={project?.id || ""} onChange={(event) => event.target.value && void openProject(event.target.value).catch((exc: Error) => setError(exc.message))}>
           {!project && <option value="">No project</option>}
           {projects.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
@@ -415,145 +447,189 @@ export default function App() {
       </header>
       <div className="shell">
         {workspace === "edit" && (
-          <div
-            className="studio"
-            style={{ ["--media" as string]: `${fitted.media}px`, ["--side" as string]: `${fitted.side}px`, ["--timeline" as string]: `${layout.collapsed.timeline ? 36 : layout.timeline}px` }}
-          >
-            <div className="media-pane">
-              <Pane title="Media" collapsed={layout.collapsed.media} onToggle={() => setLayout((current) => ({ ...current, collapsed: { ...current.collapsed, media: !current.collapsed.media } }))}>
-                <MediaBin
-                  items={project?.media || []}
-                  selected={binSelection}
-                  peaks={peaks}
-                  onSelect={(ids) => {
-                    setBinSelection(ids);
-                    const id = ids[ids.length - 1];
-                    if (id) void api.fileUrl("media", id).then(setSourceUrl);
-                  }}
-                  onImport={(paths, kind) => void importPaths(paths, kind).catch((exc: Error) => setError(exc.message))}
-                  onAnalyze={(media) => {
-                    if (!project) return;
-                    void runJob(api.analyze(project.id, media.id, quality)).then(() => api.analysis(media.id)).then((document) => {
-                      if (Array.isArray(document.waveform)) setPeaks((current) => ({ ...current, [media.id]: document.waveform as number[] }));
-                      remember({ id: crypto.randomUUID(), role: "result", title: "Analyze", body: `${media.name}: ${((document.cuts_ms as number[]) || []).length} cuts.` });
-                    }).catch((exc: Error) => setError(exc.message));
-                  }}
-                  onRelink={(media, path) => void api.relink(media.id, path).then(() => project && refresh(project.id)).catch((exc: Error) => setError(exc.message))}
-                  onDropPaths={(paths) => {
-                    if (!paths.length) setError("This browser session cannot read a dropped file's path. Open Advanced and paste the absolute path.");
-                    else void importPaths(paths).catch((exc: Error) => setError(exc.message));
-                  }}
-                />
-              </Pane>
-            </div>
-            <Gutter className="gutter-media" axis="x" onStart={() => { dragOrigin.current = layout.media; }} onDrag={(delta) => setLayout((current) => ({ ...current, media: clamp(dragOrigin.current + delta, 200, 340) }))} />
-            <div className="program-pane">
-              <div className={monitorMode === "dual" ? "monitors dual" : "monitors"}>
-                {monitorMode === "dual" && (
-                  <Monitor
-                    title="Source"
-                    src={sourceUrl}
-                    empty="Select a file in the media panel."
-                    fps={fpsOf(sourceMedia?.probe)}
-                    aspect={aspectOf(sourceMedia)}
-                    marks={sourceMarks}
-                    onMarks={setSourceMarks}
-                    markAction="Trim clip to marks"
-                    onMarkAction={() => void applySourceMarks().catch((exc: Error) => setError(exc.message))}
-                  />
-                )}
-                <Monitor
-                  title="Program"
-                  src={programUrl}
-                  empty={emptyProgram}
-                  fps={timeline ? fpsOf({ fps_num: timeline.fps_num, fps_den: timeline.fps_den }) : 30}
-                  aspect={timeline ? timeline.sequence.width / Math.max(timeline.sequence.height, 1) : 16 / 9}
-                  playheadMs={playheadMs}
-                  onPlayhead={setPlayheadMs}
-                  follow
-                  stale={stale}
-                  onReady={setProgramTransport}
-                  onPlaying={setPlaying}
-                  tools={(
-                    <button type="button" className={monitorMode === "dual" ? "on" : "ghost"} onClick={() => setMonitorMode((mode) => mode === "dual" ? "program" : "dual")}>
-                      {monitorMode === "dual" ? "Program" : "Source"}
-                    </button>
-                  )}
-                />
-              </div>
-            </div>
-            <Gutter className="gutter-side" axis="x" onStart={() => { dragOrigin.current = layout.side; }} onDrag={(delta) => setLayout((current) => ({ ...current, side: clamp(dragOrigin.current - delta, 300, 420) }))} />
-            <div className="side-pane">
-              <Pane flush tools={null}>
-                <div className="tabs">
+          <div className="studio">
+            <div className="monitor-row">
+              <section className="dock">
+                <div className="dock-tabs" role="tablist" aria-label="Source panels">
                   {([
-                    ["assistant", "Assistant"],
-                    ["inspector", "Inspector"],
-                    ["effects", "Effects"],
-                  ] as [RightTab, string][]).map(([id, label]) => (
-                    <button key={id} type="button" className={rightTab === id ? "active" : ""} onClick={() => setRightTab(id)}>{label}</button>
+                    ["source", "Source"],
+                    ["controls", "Effect Controls"],
+                    ["mixer", "Audio Clip Mixer"],
+                    ["metadata", "Metadata"],
+                  ] as [SourceTab, string][]).map(([id, label]) => (
+                    <button key={id} type="button" role="tab" aria-selected={sourceTab === id} className={sourceTab === id ? "active" : ""} onClick={() => setSourceTab(id)}>{label}</button>
                   ))}
                 </div>
-                {rightTab === "assistant" ? (
-                  <Assistant
-                    projectId={project?.id || null}
-                    profile={profile}
-                    quality={quality}
-                    instruction={instruction}
-                    onInstruction={setInstruction}
-                    context={selectedClip ? `${selectedClip.track.name} · ${selectedClip.clip.id.slice(0, 8)}` : timeline ? `Revision ${timeline.revision}` : "No sequence"}
-                    turns={turns}
-                    job={job}
-                    onSend={() => void chat().catch((exc: Error) => setError(exc.message))}
-                    onEdit={() => void edit().catch((exc: Error) => setError(exc.message))}
-                    onApprove={(rememberProfile) => void approve(rememberProfile).catch((exc: Error) => setError(exc.message))}
-                    onUndo={() => void undo().catch((exc: Error) => setError(exc.message))}
-                    onRedo={() => void redo().catch((exc: Error) => setError(exc.message))}
-                    onCancel={() => job && void api.cancel(job.id).then(setJob).catch((exc: Error) => setError(exc.message))}
-                  />
-                ) : (
-                  <div className="pane-body">
-                    <Inspector
-                      timeline={timeline}
-                      selected={selectedClips}
-                      section={rightTab === "effects" ? "effects" : "clip"}
-                      onOperate={async (body) => {
-                        try {
-                          return await operate(body);
-                        } catch (exc) {
-                          setError(exc instanceof Error ? exc.message : "The operation failed");
-                        }
-                      }}
+                <div className="dock-body">
+                  {sourceTab === "source" && (
+                    <Monitor
+                      title="Source"
+                      src={sourceUrl}
+                      empty="Select a file in the project panel."
+                      fps={fpsOf(sourceMedia?.probe)}
+                      aspect={aspectOf(sourceMedia)}
+                      marks={sourceMarks}
+                      onMarks={setSourceMarks}
+                      markAction="Trim clip to marks"
+                      onMarkAction={() => void applySourceMarks().catch((exc: Error) => setError(exc.message))}
                     />
-                  </div>
-                )}
-              </Pane>
-            </div>
-            <Gutter axis="y" onStart={() => { dragOrigin.current = layout.timeline; }} onDrag={(delta) => setLayout((current) => ({ ...current, timeline: clamp(dragOrigin.current - delta, 180, 560) }))} />
-            <div className="timeline-pane">
-              <Pane flush title="Timeline" collapsed={layout.collapsed.timeline} onToggle={() => setLayout((current) => ({ ...current, collapsed: { ...current.collapsed, timeline: !current.collapsed.timeline } }))} tools={<button type="button" disabled={!project || !timeline} onClick={() => void render("preview").catch((exc: Error) => setError(exc.message))}>Render preview</button>}>
-                {timeline ? (
-                  <TimelineView
-                    timeline={timeline}
-                    duration={duration}
-                    media={project?.media || []}
-                    peaks={peaks}
-                    durations={durations}
+                  )}
+                  {sourceTab === "controls" && (
+                    <div className="dock-scroll">
+                      <Inspector timeline={timeline} selected={selectedClips} section="clip" onOperate={runOperate} />
+                      <Inspector timeline={timeline} selected={selectedClips} section="effects" onOperate={runOperate} />
+                    </div>
+                  )}
+                  {sourceTab === "mixer" && <ClipMixer timeline={timeline} selected={selectedClips} onOperate={runOperate} />}
+                  {sourceTab === "metadata" && <MediaInfo media={sourceMedia} />}
+                </div>
+              </section>
+              <section className="dock program-dock">
+                <div className="dock-tabs"><span className="dock-label">Program</span></div>
+                <div className="dock-body">
+                  <Monitor
+                    title="Program"
+                    src={programUrl}
+                    empty={emptyProgram}
+                    fps={timeline ? fpsOf({ fps_num: timeline.fps_num, fps_den: timeline.fps_den }) : 30}
+                    aspect={timeline ? timeline.sequence.width / Math.max(timeline.sequence.height, 1) : 16 / 9}
                     playheadMs={playheadMs}
                     onPlayhead={setPlayheadMs}
-                    selected={selectedClips}
-                    onSelect={setSelectedClips}
-                    onOperate={async (body) => {
-                      try {
-                        return await operate(body);
-                      } catch (exc) {
-                        setError(exc instanceof Error ? exc.message : "The operation failed");
-                      }
-                    }}
-                    playing={playing}
+                    follow
+                    stale={stale}
+                    onReady={setProgramTransport}
+                    onPlaying={setPlaying}
                   />
-                ) : <EmptyTimeline />}
-              </Pane>
+                </div>
+              </section>
+              <section className="dock">
+                <div className="dock-tabs" role="tablist" aria-label="Properties">
+                  {([
+                    ["properties", "Properties"],
+                    ["graphics", "Graphics"],
+                    ["text", "Text"],
+                    ["assistant", "Assistant"],
+                  ] as [SideTab, string][]).map(([id, label]) => (
+                    <button key={id} type="button" role="tab" aria-selected={sideTab === id} className={sideTab === id ? "active" : ""} onClick={() => setSideTab(id)}>{label}</button>
+                  ))}
+                </div>
+                <div className="dock-body">
+                  {sideTab === "properties" && <div className="dock-scroll"><Inspector timeline={timeline} selected={selectedClips} section="clip" onOperate={runOperate} /></div>}
+                  {sideTab === "graphics" && <PanelNote title="Graphics" body="Essential graphics are not implemented." />}
+                  {sideTab === "text" && (
+                    <div className="dock-scroll text-dock">
+                      {selectedClip?.track.kind === "captions"
+                        ? <Inspector timeline={timeline} selected={selectedClips} section="clip" onOperate={runOperate} />
+                        : <p className="muted fine">Titles are not implemented. Select a caption clip to edit its text.</p>}
+                      <FontBrowser
+                        clip={selectedClip?.track.kind === "captions" ? selectedClip.clip : null}
+                        fonts={fonts}
+                        onOperate={runOperate}
+                        onImported={setFonts}
+                      />
+                    </div>
+                  )}
+                  {sideTab === "assistant" && (
+                    <Assistant
+                      projectId={project?.id || null}
+                      profile={profile}
+                      quality={quality}
+                      instruction={instruction}
+                      onInstruction={setInstruction}
+                      context={selectedClip ? `${selectedClip.track.name} · ${selectedClip.clip.id.slice(0, 8)}` : timeline ? `Revision ${timeline.revision}` : "No sequence"}
+                      turns={turns}
+                      job={job}
+                      onSend={() => void chat().catch((exc: Error) => setError(exc.message))}
+                      onEdit={() => void edit().catch((exc: Error) => setError(exc.message))}
+                      onApprove={(rememberProfile) => void approve(rememberProfile).catch((exc: Error) => setError(exc.message))}
+                      onUndo={() => void undo().catch((exc: Error) => setError(exc.message))}
+                      onRedo={() => void redo().catch((exc: Error) => setError(exc.message))}
+                      onCancel={() => job && void api.cancel(job.id).then(setJob).catch((exc: Error) => setError(exc.message))}
+                    />
+                  )}
+                </div>
+              </section>
+            </div>
+            <div className="edit-row">
+              <section className="dock">
+                <div className="dock-tabs" role="tablist" aria-label="Project panels">
+                  {([
+                    ["project", "Project"],
+                    ["browser", "Media Browser"],
+                    ["libraries", "Libraries"],
+                    ["info", "Info"],
+                    ["effects", "Effects"],
+                    ["markers", "Markers"],
+                    ["history", "History"],
+                  ] as [ProjectTab, string][]).map(([id, label]) => (
+                    <button key={id} type="button" role="tab" aria-selected={projectTab === id} className={projectTab === id ? "active" : ""} onClick={() => setProjectTab(id)}>{label}</button>
+                  ))}
+                </div>
+                <div className="dock-body">
+                  {projectTab === "project" && (
+                    <MediaBin
+                      items={project?.media || []}
+                      selected={binSelection}
+                      peaks={peaks}
+                      onSelect={(ids) => {
+                        setBinSelection(ids);
+                        const id = ids[ids.length - 1];
+                        if (id) void api.fileUrl("media", id).then(setSourceUrl);
+                      }}
+                      onImport={(paths, kind) => void importPaths(paths, kind).catch((exc: Error) => setError(exc.message))}
+                      onAnalyze={(media) => {
+                        if (!project) return;
+                        void runJob(api.analyze(project.id, media.id, quality)).then(() => api.analysis(media.id)).then((document) => {
+                          if (Array.isArray(document.waveform)) setPeaks((current) => ({ ...current, [media.id]: document.waveform as number[] }));
+                          remember({ id: crypto.randomUUID(), role: "result", title: "Analyze", body: `${media.name}: ${((document.cuts_ms as number[]) || []).length} cuts.` });
+                        }).catch((exc: Error) => setError(exc.message));
+                      }}
+                      onRelink={(media, path) => void api.relink(media.id, path).then(() => project && refresh(project.id)).catch((exc: Error) => setError(exc.message))}
+                      onDropPaths={(paths) => {
+                        if (!paths.length) setError("This browser session cannot read a dropped file's path. Open Advanced and paste the absolute path.");
+                        else void importPaths(paths).catch((exc: Error) => setError(exc.message));
+                      }}
+                    />
+                  )}
+                  {projectTab === "browser" && <PanelNote title="Media Browser" body="Browsing a disk from this panel is not implemented. Import in the Project panel. Original files stay where they are." />}
+                  {projectTab === "libraries" && <PanelNote title="Libraries" body="Libraries are not implemented." />}
+                  {projectTab === "info" && <MediaInfo media={sourceMedia} />}
+                  {projectTab === "effects" && (
+                    <div className="dock-scroll">
+                      <PanelNote title="Effects" body="An effect browser is not implemented. Flash, shake, speed, color, and vignette are stored when an edit adds them. Transitions are not implemented." />
+                      <Inspector timeline={timeline} selected={selectedClips} section="effects" onOperate={runOperate} />
+                    </div>
+                  )}
+                  {projectTab === "markers" && <MarkerList timeline={timeline} />}
+                  {projectTab === "history" && <PanelNote title="History" body="A history list is not implemented. Undo and redo stay available from the assistant and the Edit menu." />}
+                </div>
+              </section>
+              <ToolWell tool={editTool} onTool={setEditTool} />
+              <section className="dock timeline-dock">
+                <div className="dock-tabs">
+                  <span className="dock-label">Timeline</span>
+                  <button type="button" disabled={!project || !timeline} onClick={() => void render("preview").catch((exc: Error) => setError(exc.message))}>Render preview</button>
+                </div>
+                <div className="dock-body">
+                  {timeline ? (
+                    <TimelineView
+                      timeline={timeline}
+                      duration={duration}
+                      media={project?.media || []}
+                      peaks={peaks}
+                      durations={durations}
+                      playheadMs={playheadMs}
+                      onPlayhead={setPlayheadMs}
+                      selected={selectedClips}
+                      onSelect={setSelectedClips}
+                      onOperate={runOperate}
+                      playing={playing}
+                      tool={editTool}
+                    />
+                  ) : <EmptyTimeline />}
+                </div>
+              </section>
+              <MeterColumn />
             </div>
           </div>
         )}
@@ -577,7 +653,13 @@ export default function App() {
         )}
         {workspace === "memory" && <MemoryPage projectId={project?.id || null} profiles={profiles} onError={setError} />}
         {workspace === "vision" && <VisionPage projectId={project?.id || null} onError={setError} />}
-        {workspace === "publish" && <PublishPage />}
+        {workspace === "publish" && (
+          <PublishPage
+            projectId={project?.id || null}
+            onRenderFinal={() => render("final")}
+            onError={setError}
+          />
+        )}
         {workspace === "storage" && <StoragePage health={health} />}
         {workspace === "settings" && <SettingsPage health={health} />}
         {workspace === "engine" && (
@@ -608,14 +690,6 @@ export default function App() {
       </footer>
     </div>
   );
-}
-
-function fittedPanes(layout: { media: number; side: number; collapsed: Record<string, boolean> }, viewport: number) {
-  const sideCap = viewport >= 1920 ? 420 : 360;
-  const side = layout.collapsed.side ? 44 : clamp(layout.side, viewport < 1280 ? 300 : 320, sideCap);
-  const mediaCap = viewport >= 1920 ? 300 : 260;
-  const media = layout.collapsed.media ? 44 : clamp(layout.media, 220, mediaCap);
-  return { media, side };
 }
 
 function jobText(finished: Job) {

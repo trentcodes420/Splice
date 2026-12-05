@@ -20,6 +20,15 @@ def propose_windows(analysis: dict, profile: dict, count: int, target_ms: int, m
     for motion in analysis.get("motion") or []:
         mid = (int(motion["start_ms"]) + int(motion["end_ms"])) // 2
         raw.append(_window(mid - 700, mid + 800, duration, limit, analysis, "motion"))
+    # Phase 4: candidate windows centred on the general gaming
+    # detectors — broadband loud transients and excitement-proxy
+    # speech segments are the strongest highlight evidence available.
+    for transient in analysis.get("transients") or []:
+        mid = (int(transient["start_ms"]) + int(transient["end_ms"])) // 2
+        raw.append(_window(mid - 1200, mid + 1800, duration, limit, analysis, "transient"))
+    for event in (analysis.get("excitement") or {}).get("events") or []:
+        mid = (int(event["start_ms"]) + int(event["end_ms"])) // 2
+        raw.append(_window(mid - 1200, mid + 1800, duration, limit, analysis, "excitement"))
     ranked = sorted(raw, key=lambda item: item["score"], reverse=True)
     kept: list[dict] = []
     for window in ranked:
@@ -44,6 +53,16 @@ def slice_analysis(analysis: dict, start: int, end: int) -> dict:
     cloned["duration_ms"] = end - start
     cloned["silences"] = _shift_spans(analysis.get("silences") or [], start, end)
     cloned["motion"] = _shift_spans(analysis.get("motion") or [], start, end)
+    cloned["transients"] = _shift_spans(analysis.get("transients") or [], start, end)
+    excitement = copy.deepcopy(analysis.get("excitement") or {})
+    if excitement:
+        excitement["events"] = _shift_spans(excitement.get("events") or [], start, end)
+        excitement["segments_scored"] = _shift_spans(excitement.get("segments_scored") or [], start, end)
+        cloned["excitement"] = excitement
+    activity = copy.deepcopy(analysis.get("speech_activity") or {})
+    if activity:
+        activity["segments"] = _shift_spans(activity.get("segments") or [], start, end)
+        cloned["speech_activity"] = activity
     cloned["cuts_ms"] = [int(cut) - start for cut in analysis.get("cuts_ms") or [] if start < int(cut) < end]
     speech = analysis.get("speech") or {}
     cloned["speech"] = {
@@ -161,37 +180,110 @@ def _window(start: int, end: int, duration: int, limit: int, analysis: dict, kin
         end = min(duration, start + 800)
     silence = _interior_silence(start, end, analysis.get("silences") or [])
     cuts_inside = [cut for cut in analysis.get("cuts_ms") or [] if start + 150 < int(cut) < end - 150]
-    if kind == "motion":
-        score = 0.15
-        reason = "The window is a motion spike. It is ranked below a window that has content on both sides of a change."
-        evidence = ["motion"]
+    if kind in ("motion", "transient", "excitement"):
+        base = 0.15
+        reason = f"The window is centred on a measured {kind} event."
+        evidence = [kind]
     elif silence is not None:
-        score = 0.92
+        base = 0.92
         reason = (
             f"Measured content sits on both sides of a silence from {silence['start_ms']} to {silence['end_ms']} ms. "
             "The score is narrative completeness. It is not loudness and it is not an audience prediction."
         )
         evidence = ["silence", "shots"]
     elif cuts_inside or kind == "pair":
-        score = 0.7
+        base = 0.7
         reason = "The window covers more than one measured shot, so it can hold a setup and a later moment."
         evidence = ["shots"]
     else:
-        score = 0.4
+        base = 0.4
         reason = "The window is one measured shot."
         evidence = ["shot"]
+    # Phase 4 composite highlight scoring. The old base heuristic is
+    # kept but down-weighted (x0.35) and combined with per-event-type
+    # points; every component is recorded in ``score_breakdown`` so a
+    # rank is explainable. Event weights: excitement (proxy) and loud
+    # transients carry the most, then motion, speech coverage, and
+    # the narrative-silence structure. A window overlapping NO
+    # recorded event scores at most 0.35 * 0.92 = 0.322, while any
+    # window overlapping at least one event is floored at 0.5 — so
+    # filler features alone can never outrank an event window.
+    breakdown = _score_breakdown(start, end, analysis, base, silence is not None)
+    score = breakdown["total"]
+    notes = []
+    if breakdown["transient_points"] > 0:
+        notes.append(f"{breakdown['transient_count']} loud transient(s) inside")
+    if breakdown["excitement_points"] > 0:
+        notes.append(f"{breakdown['excitement_count']} excitement-proxy segment(s) inside")
+    if breakdown["speech_points"] > 0:
+        notes.append("speech covers part of the window")
+    if breakdown["motion_points"] > 0 and kind != "motion":
+        notes.append("motion overlaps the window")
+    if notes:
+        reason = f"{reason} Events: {'; '.join(notes)}."
+        for tag in ("transient", "excitement", "speech", "motion"):
+            if breakdown[f"{tag}_points"] > 0 and tag not in evidence:
+                evidence = evidence + [tag]
     return {
         "start_ms": start,
         "end_ms": end,
         "score": round(score, 3),
         "reason": reason,
-        "confidence": score,
+        "confidence": round(score, 3),
+        "score_breakdown": breakdown,
         "model": "deterministic",
         "evidence": evidence,
         "kind": kind,
         "title": None,
         "description": None,
         "hashtags": [],
+    }
+
+
+def _overlap_ms(start: int, end: int, span: dict) -> int:
+    return max(0, min(end, int(span["end_ms"])) - max(start, int(span["start_ms"])))
+
+
+def _score_breakdown(start: int, end: int, analysis: dict, base: float, has_interior_silence: bool) -> dict:
+    """Composite highlight score components for one window.
+
+    Weights (points, before the event floor): transient 0.5 each
+    (cap 1.0), excitement 0.6 x confidence each (cap 1.0), speech
+    0.3 x coverage fraction, motion 0.3 when any motion overlaps,
+    interior silence 0.25 (narrative structure). Base heuristic
+    contributes 0.35 x base. Any window with at least one event
+    component is floored at 0.5, above the 0.322 ceiling of a
+    no-event window.
+    """
+    transients = [t for t in analysis.get("transients") or [] if _overlap_ms(start, end, t) > 0]
+    excitements = [e for e in (analysis.get("excitement") or {}).get("events") or [] if _overlap_ms(start, end, e) > 0]
+    speech_segments = (analysis.get("speech_activity") or {}).get("segments") or (analysis.get("speech") or {}).get("segments") or []
+    speech_overlap = sum(_overlap_ms(start, end, s) for s in speech_segments)
+    speech_coverage = speech_overlap / max(1, end - start)
+    motion_hit = any(_overlap_ms(start, end, m) > 0 for m in analysis.get("motion") or [])
+    transient_points = min(1.0, 0.5 * len(transients))
+    excitement_points = min(1.0, sum(0.6 * float(e.get("confidence") or 0.5) for e in excitements))
+    speech_points = 0.3 * min(1.0, speech_coverage)
+    motion_points = 0.3 if motion_hit else 0.0
+    silence_points = 0.25 if has_interior_silence else 0.0
+    base_weighted = 0.35 * base
+    raw = base_weighted + transient_points + excitement_points + speech_points + motion_points + silence_points
+    has_event = any(value > 0 for value in (transient_points, excitement_points, speech_points, motion_points, silence_points))
+    floor_applied = bool(has_event and raw < 0.5)
+    total = max(raw, 0.5) if has_event else raw
+    return {
+        "base": round(base, 3),
+        "base_weighted": round(base_weighted, 3),
+        "transient_points": round(transient_points, 3),
+        "transient_count": len(transients),
+        "excitement_points": round(excitement_points, 3),
+        "excitement_count": len(excitements),
+        "speech_points": round(speech_points, 3),
+        "speech_coverage": round(speech_coverage, 3),
+        "motion_points": round(motion_points, 3),
+        "silence_points": round(silence_points, 3),
+        "event_floor_applied": floor_applied,
+        "total": round(total, 3),
     }
 
 

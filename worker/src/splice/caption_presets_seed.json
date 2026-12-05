@@ -1,0 +1,3772 @@
+{
+ "presets": [
+  {
+   "id": "viral-gaming-pop",
+   "name": "Viral Gaming Pop",
+   "category": "viral gaming",
+   "usage": "Short-form gaming highlights; big punchy words",
+   "style": {
+    "font_family": "Anton",
+    "font_size": 64,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFD500",
+    "outline": 6,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": true,
+    "background_color": "#000000",
+    "alignment": 2,
+    "margin_v": 90,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "pop",
+     "phase": "entrance",
+     "duration_ms": 300,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "pulse",
+     "phase": "continuous",
+     "duration_ms": 2000,
+     "intensity": 0.5,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "viral-gaming-slam",
+   "name": "Viral Gaming Slam",
+   "category": "viral gaming",
+   "usage": "Kill moments and reveals in Shorts",
+   "style": {
+    "font_family": "Archivo Black",
+    "font_size": 60,
+    "bold": true,
+    "color": "#FFEA00",
+    "highlight_color": "#FFFFFF",
+    "outline": 7,
+    "outline_color": "#111111",
+    "shadow": 3,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 110,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "slam",
+     "phase": "entrance",
+     "duration_ms": 380,
+     "intensity": 1.1,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    }
+   ]
+  },
+  {
+   "id": "mrbeast-style-energy",
+   "name": "High-Energy Creator",
+   "category": "high-energy creator",
+   "usage": "Challenge and stunt videos, one loud line at a time",
+   "style": {
+    "font_family": "Bangers",
+    "font_size": 66,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FF3131",
+    "outline": 8,
+    "outline_color": "#000000",
+    "shadow": 3,
+    "background": true,
+    "background_color": "#000000",
+    "alignment": 2,
+    "margin_v": 96,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "bounce",
+     "phase": "entrance",
+     "duration_ms": 420,
+     "intensity": 1.3,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "shake",
+     "phase": "continuous",
+     "duration_ms": 900,
+     "intensity": 0.4,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "gaming-word-stagger",
+   "name": "Gaming Word Stagger",
+   "category": "viral gaming",
+   "usage": "Fast commentary where words land one by one",
+   "style": {
+    "font_family": "Montserrat",
+    "font_size": 54,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#00E5FF",
+    "outline": 4,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#101010",
+    "alignment": 2,
+    "margin_v": 84,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "word_stagger",
+     "phase": "entrance",
+     "duration_ms": 900,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "gaming-typewriter-hype",
+   "name": "Hype Typewriter",
+   "category": "viral gaming",
+   "usage": "Typed-out callouts over gameplay",
+   "style": {
+    "font_family": "Teko",
+    "font_size": 58,
+    "bold": false,
+    "color": "#7CFC00",
+    "highlight_color": "#FFFFFF",
+    "outline": 4,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 80,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "digital_typing",
+     "phase": "entrance",
+     "duration_ms": 1200,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "clean-youtube-subs",
+   "name": "Clean YouTube Subtitles",
+   "category": "clean subtitles",
+   "usage": "Default long-form YouTube captions",
+   "style": {
+    "font_family": "Inter",
+    "font_size": 44,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#000000",
+    "alignment": 2,
+    "margin_v": 56,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 160,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    },
+    {
+     "name": "fade",
+     "phase": "exit",
+     "duration_ms": 160,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "clean-youtube-top",
+   "name": "Clean Top Subtitles",
+   "category": "clean subtitles",
+   "usage": "Captions kept clear of lower-third graphics",
+   "style": {
+    "font_family": "Inter",
+    "font_size": 42,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#000000",
+    "alignment": 8,
+    "margin_v": 48,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 160,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "minimalist-creator",
+   "name": "Minimalist Creator",
+   "category": "minimalist",
+   "usage": "Calm creator captions, no box, thin outline",
+   "style": {
+    "font_family": "Manrope",
+    "font_size": 40,
+    "bold": false,
+    "color": "#F5F5F5",
+    "highlight_color": "#F5F5F5",
+    "outline": 1,
+    "outline_color": "#222222",
+    "shadow": 0,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 64,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 300,
+     "intensity": 0.8,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "minimalist-lowercase",
+   "name": "Minimalist Lowercase",
+   "category": "minimalist",
+   "usage": "Soft vlog-style lowercase captions",
+   "style": {
+    "font_family": "Outfit",
+    "font_size": 38,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFE9A8",
+    "outline": 1,
+    "outline_color": "#333333",
+    "shadow": 0,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 72,
+    "text_transform": "lowercase"
+   },
+   "animations": [
+    {
+     "name": "tracking_reveal",
+     "phase": "entrance",
+     "duration_ms": 500,
+     "intensity": 0.7,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "accessibility-high-contrast",
+   "name": "Accessibility High Contrast",
+   "category": "accessibility",
+   "usage": "Maximum legibility: yellow on black box",
+   "style": {
+    "font_family": "Public Sans",
+    "font_size": 46,
+    "bold": true,
+    "color": "#FFFF00",
+    "highlight_color": "#FFFF00",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#000000",
+    "alignment": 2,
+    "margin_v": 60,
+    "text_transform": "none"
+   },
+   "animations": []
+  },
+  {
+   "id": "accessibility-large",
+   "name": "Accessibility Large Print",
+   "category": "accessibility",
+   "usage": "Oversized plain captions for low-vision viewers",
+   "style": {
+    "font_family": "Mulish",
+    "font_size": 52,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 3,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#000000",
+    "alignment": 2,
+    "margin_v": 66,
+    "text_transform": "none"
+   },
+   "animations": []
+  },
+  {
+   "id": "comedy-bounce",
+   "name": "Comedy Bounce",
+   "category": "comedy",
+   "usage": "Punchlines and funny-moment edits",
+   "style": {
+    "font_family": "Fredoka",
+    "font_size": 56,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFB300",
+    "outline": 5,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 88,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "bounce",
+     "phase": "entrance",
+     "duration_ms": 450,
+     "intensity": 1.4,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "comedy-wobble",
+   "name": "Comedy Wobble",
+   "category": "comedy",
+   "usage": "Silly voices and goofy gameplay",
+   "style": {
+    "font_family": "Baloo 2",
+    "font_size": 54,
+    "bold": true,
+    "color": "#FFF3B0",
+    "highlight_color": "#FF8FA3",
+    "outline": 5,
+    "outline_color": "#3A2E00",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 84,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "swing",
+     "phase": "continuous",
+     "duration_ms": 2400,
+     "intensity": 0.7,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "comedy-sarcasm",
+   "name": "Sarcastic Aside",
+   "category": "comedy",
+   "usage": "Dry sarcastic captions, smaller and slanted low",
+   "style": {
+    "font_family": "Comic Neue",
+    "font_size": 40,
+    "bold": false,
+    "color": "#D9D9D9",
+    "highlight_color": "#D9D9D9",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 1,
+    "margin_v": 50,
+    "text_transform": "lowercase"
+   },
+   "animations": [
+    {
+     "name": "slide",
+     "phase": "entrance",
+     "duration_ms": 350,
+     "intensity": 0.7,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "comedy-scream",
+   "name": "Screaming Dialogue",
+   "category": "dialogue",
+   "usage": "Shouted lines; huge and shaking",
+   "style": {
+    "font_family": "Luckiest Guy",
+    "font_size": 72,
+    "bold": true,
+    "color": "#FF4040",
+    "highlight_color": "#FFFFFF",
+    "outline": 8,
+    "outline_color": "#000000",
+    "shadow": 3,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 120,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "shake",
+     "phase": "continuous",
+     "duration_ms": 1200,
+     "intensity": 1.4,
+     "delay_ms": 0,
+     "easing": "linear"
+    },
+    {
+     "name": "impact",
+     "phase": "entrance",
+     "duration_ms": 300,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    }
+   ]
+  },
+  {
+   "id": "comedy-whisper",
+   "name": "Whispered Dialogue",
+   "category": "dialogue",
+   "usage": "Whispered lines; small, soft, low opacity feel",
+   "style": {
+    "font_family": "Itim",
+    "font_size": 36,
+    "bold": false,
+    "color": "#CFCFCF",
+    "highlight_color": "#CFCFCF",
+    "outline": 1,
+    "outline_color": "#222222",
+    "shadow": 0,
+    "background": false,
+    "background_color": null,
+    "alignment": 1,
+    "margin_v": 44,
+    "text_transform": "lowercase"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 700,
+     "intensity": 0.6,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    },
+    {
+     "name": "breathing",
+     "phase": "continuous",
+     "duration_ms": 3000,
+     "intensity": 0.5,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "speaker-a-bold",
+   "name": "Speaker A \u2014 Bold Blue",
+   "category": "speaker",
+   "usage": "First speaker in two-person commentary",
+   "style": {
+    "font_family": "Rubik",
+    "font_size": 48,
+    "bold": true,
+    "color": "#4FC3F7",
+    "highlight_color": "#FFFFFF",
+    "outline": 4,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#0B1C26",
+    "alignment": 2,
+    "margin_v": 70,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "pop",
+     "phase": "entrance",
+     "duration_ms": 240,
+     "intensity": 0.9,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "speaker-b-bold",
+   "name": "Speaker B \u2014 Bold Coral",
+   "category": "speaker",
+   "usage": "Second speaker in two-person commentary",
+   "style": {
+    "font_family": "Rubik",
+    "font_size": 48,
+    "bold": true,
+    "color": "#FF8A65",
+    "highlight_color": "#FFFFFF",
+    "outline": 4,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#26130B",
+    "alignment": 2,
+    "margin_v": 70,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "pop",
+     "phase": "entrance",
+     "duration_ms": 240,
+     "intensity": 0.9,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "podcast-clean",
+   "name": "Podcast Clean",
+   "category": "podcast",
+   "usage": "Podcast captions with generous line spacing",
+   "style": {
+    "font_family": "Figtree",
+    "font_size": 44,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFD54F",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#111111",
+    "alignment": 2,
+    "margin_v": 64,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 200,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "podcast-lower-third",
+   "name": "Podcast Lower Third",
+   "category": "lower thirds",
+   "usage": "Guest name strap for podcasts and interviews",
+   "style": {
+    "font_family": "Poppins",
+    "font_size": 40,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#1F6FEB",
+    "alignment": 1,
+    "margin_v": 40,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "slide",
+     "phase": "entrance",
+     "duration_ms": 400,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "slide",
+     "phase": "exit",
+     "duration_ms": 300,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    }
+   ]
+  },
+  {
+   "id": "interview-name-strap",
+   "name": "Interview Name Strap",
+   "category": "lower thirds",
+   "usage": "Documentary interview subject identification",
+   "style": {
+    "font_family": "Work Sans",
+    "font_size": 38,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#222222",
+    "alignment": 1,
+    "margin_v": 36,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "wipe",
+     "phase": "entrance",
+     "duration_ms": 500,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "karaoke-classic",
+   "name": "Karaoke Classic",
+   "category": "karaoke",
+   "usage": "Word-timed karaoke sweep",
+   "style": {
+    "font_family": "Nunito",
+    "font_size": 50,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFEA00",
+    "outline": 4,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 70,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "karaoke",
+     "phase": "continuous",
+     "duration_ms": 1000,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "karaoke-neon",
+   "name": "Karaoke Neon",
+   "category": "karaoke",
+   "usage": "Neon karaoke for music edits",
+   "style": {
+    "font_family": "Audiowide",
+    "font_size": 48,
+    "bold": false,
+    "color": "#00FFFF",
+    "highlight_color": "#FF00FF",
+    "outline": 5,
+    "outline_color": "#1A0033",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 76,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "karaoke",
+     "phase": "continuous",
+     "duration_ms": 1000,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    },
+    {
+     "name": "neon_flicker",
+     "phase": "continuous",
+     "duration_ms": 2000,
+     "intensity": 0.4,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "lyrics-elegant",
+   "name": "Elegant Lyrics",
+   "category": "lyrics",
+   "usage": "Centred serif lyrics for ballads and edits",
+   "style": {
+    "font_family": "Cormorant Garamond",
+    "font_size": 46,
+    "bold": false,
+    "color": "#F7F1E1",
+    "highlight_color": "#E8C87A",
+    "outline": 2,
+    "outline_color": "#1A1A1A",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 60,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "progressive_highlight",
+     "phase": "continuous",
+     "duration_ms": 1000,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    },
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 500,
+     "intensity": 0.8,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  },
+  {
+   "id": "lyrics-lofi",
+   "name": "Lo-fi Lyrics",
+   "category": "lyrics",
+   "usage": "Typewriter lyrics for lo-fi and chill edits",
+   "style": {
+    "font_family": "Special Elite",
+    "font_size": 38,
+    "bold": false,
+    "color": "#EDEDED",
+    "highlight_color": "#B0BEC5",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 52,
+    "text_transform": "lowercase"
+   },
+   "animations": [
+    {
+     "name": "typewriter",
+     "phase": "entrance",
+     "duration_ms": 1400,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "music-video-bold",
+   "name": "Music Video Bold",
+   "category": "music",
+   "usage": "Big stacked lyrics for pop/hip-hop videos",
+   "style": {
+    "font_family": "Archivo Black",
+    "font_size": 58,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FF4081",
+    "outline": 6,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 84,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "word_stagger",
+     "phase": "entrance",
+     "duration_ms": 800,
+     "intensity": 1.1,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "cinematic-subtitles",
+   "name": "Cinematic Subtitles",
+   "category": "cinematic",
+   "usage": "Film-style subtitles, low and restrained",
+   "style": {
+    "font_family": "EB Garamond",
+    "font_size": 42,
+    "bold": false,
+    "color": "#F2EDE4",
+    "highlight_color": "#F2EDE4",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 42,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 450,
+     "intensity": 0.9,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    },
+    {
+     "name": "fade",
+     "phase": "exit",
+     "duration_ms": 450,
+     "intensity": 0.9,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  },
+  {
+   "id": "cinematic-letterbox-title",
+   "name": "Letterbox Title",
+   "category": "opening titles",
+   "usage": "Centred main title for cinematic pieces",
+   "style": {
+    "font_family": "Cinzel",
+    "font_size": 68,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "cinematic_reveal",
+     "phase": "entrance",
+     "duration_ms": 1600,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  },
+  {
+   "id": "trailer-impact-title",
+   "name": "Trailer Impact Title",
+   "category": "trailers",
+   "usage": "Trailer title cards that land hard",
+   "style": {
+    "font_family": "Anton",
+    "font_size": 84,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#C0C0C0",
+    "outline": 3,
+    "outline_color": "#000000",
+    "shadow": 4,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "stamp",
+     "phase": "entrance",
+     "duration_ms": 500,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    }
+   ]
+  },
+  {
+   "id": "trailer-whisper-title",
+   "name": "Trailer Whisper Title",
+   "category": "trailers",
+   "usage": "Slow quiet title reveal for dramatic trailers",
+   "style": {
+    "font_family": "Marcellus",
+    "font_size": 54,
+    "bold": false,
+    "color": "#E8E8E8",
+    "highlight_color": "#E8E8E8",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "blur_reveal",
+     "phase": "entrance",
+     "duration_ms": 1400,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    },
+    {
+     "name": "tracking_reveal",
+     "phase": "entrance",
+     "duration_ms": 1400,
+     "intensity": 0.8,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  },
+  {
+   "id": "documentary-subtitles",
+   "name": "Documentary Subtitles",
+   "category": "documentary",
+   "usage": "Broadcast documentary caption standard",
+   "style": {
+    "font_family": "Libre Baskerville",
+    "font_size": 40,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#000000",
+    "alignment": 2,
+    "margin_v": 54,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 250,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "documentary-lower-third",
+   "name": "Documentary Lower Third",
+   "category": "lower thirds",
+   "usage": "Subject and place strap, documentary style",
+   "style": {
+    "font_family": "Prata",
+    "font_size": 36,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFCC80",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#263238",
+    "alignment": 1,
+    "margin_v": 34,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "slide",
+     "phase": "entrance",
+     "duration_ms": 450,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "location-intro-serif",
+   "name": "Location Introduction \u2014 Serif",
+   "category": "location intros",
+   "usage": "'Somewhere, 1997' style location cards",
+   "style": {
+    "font_family": "Playfair Display",
+    "font_size": 52,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 1,
+    "margin_v": 60,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 900,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    },
+    {
+     "name": "tracking_reveal",
+     "phase": "entrance",
+     "duration_ms": 900,
+     "intensity": 0.6,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  },
+  {
+   "id": "chapter-title-minimal",
+   "name": "Chapter Title \u2014 Minimal",
+   "category": "chapter titles",
+   "usage": "Simple centred chapter markers",
+   "style": {
+    "font_family": "Tenor Sans",
+    "font_size": 48,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 600,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    },
+    {
+     "name": "fade",
+     "phase": "exit",
+     "duration_ms": 600,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  },
+  {
+   "id": "horror-creepster",
+   "name": "Horror Creepster",
+   "category": "horror",
+   "usage": "Jump-scare and horror-game captions",
+   "style": {
+    "font_family": "Creepster",
+    "font_size": 58,
+    "bold": false,
+    "color": "#AEEA00",
+    "highlight_color": "#FF1744",
+    "outline": 6,
+    "outline_color": "#000000",
+    "shadow": 3,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 92,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "flicker",
+     "phase": "entrance",
+     "duration_ms": 700,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "linear"
+    },
+    {
+     "name": "shake",
+     "phase": "continuous",
+     "duration_ms": 1500,
+     "intensity": 0.5,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "horror-typewriter",
+   "name": "Horror Typewriter",
+   "category": "horror",
+   "usage": "Found-footage and analog-horror text",
+   "style": {
+    "font_family": "Special Elite",
+    "font_size": 40,
+    "bold": false,
+    "color": "#D8D8D8",
+    "highlight_color": "#D8D8D8",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": false,
+    "background_color": null,
+    "alignment": 1,
+    "margin_v": 46,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "typewriter",
+     "phase": "entrance",
+     "duration_ms": 1600,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    },
+    {
+     "name": "vhs_distortion",
+     "phase": "continuous",
+     "duration_ms": 2500,
+     "intensity": 0.5,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "horror-glitch-drip",
+   "name": "Horror Glitch",
+   "category": "horror",
+   "usage": "Corrupted horror captions",
+   "style": {
+    "font_family": "Rubik Glitch",
+    "font_size": 56,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FF0000",
+    "outline": 3,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 88,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "glitch",
+     "phase": "continuous",
+     "duration_ms": 1800,
+     "intensity": 1.1,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "horror-gothic",
+   "name": "Gothic Horror",
+   "category": "horror",
+   "usage": "Gothic and folk-horror dialogue",
+   "style": {
+    "font_family": "Pirata One",
+    "font_size": 50,
+    "bold": false,
+    "color": "#E8DCC8",
+    "highlight_color": "#8B0000",
+    "outline": 3,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 64,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 800,
+     "intensity": 0.9,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    },
+    {
+     "name": "flicker",
+     "phase": "continuous",
+     "duration_ms": 3000,
+     "intensity": 0.35,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "horror-whisper-small",
+   "name": "Horror Whisper",
+   "category": "dialogue",
+   "usage": "Barely-there whispered horror lines",
+   "style": {
+    "font_family": "IM Fell English",
+    "font_size": 34,
+    "bold": false,
+    "color": "#BDBDBD",
+    "highlight_color": "#BDBDBD",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 40,
+    "text_transform": "lowercase"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 1100,
+     "intensity": 0.7,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  },
+  {
+   "id": "glitch-rgb",
+   "name": "Glitch RGB",
+   "category": "glitch",
+   "usage": "RGB-split glitch captions for edits",
+   "style": {
+    "font_family": "Rubik Glitch Pop",
+    "font_size": 54,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#00FFCC",
+    "outline": 4,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 80,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "rgb_split",
+     "phase": "continuous",
+     "duration_ms": 1600,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "linear"
+    },
+    {
+     "name": "pop",
+     "phase": "entrance",
+     "duration_ms": 260,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "glitch-cyber",
+   "name": "Cyber Glitch",
+   "category": "glitch",
+   "usage": "Cyberpunk UI-flavoured glitch text",
+   "style": {
+    "font_family": "Orbitron",
+    "font_size": 46,
+    "bold": false,
+    "color": "#00E5FF",
+    "highlight_color": "#FF00E5",
+    "outline": 3,
+    "outline_color": "#00131A",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 72,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "chromatic_aberration",
+     "phase": "continuous",
+     "duration_ms": 2000,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    },
+    {
+     "name": "flicker",
+     "phase": "entrance",
+     "duration_ms": 500,
+     "intensity": 0.8,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "vhs-camcorder",
+   "name": "VHS Camcorder",
+   "category": "vhs",
+   "usage": "Camcorder-overlay captions with tracking wobble",
+   "style": {
+    "font_family": "VT323",
+    "font_size": 44,
+    "bold": false,
+    "color": "#E8F5E9",
+    "highlight_color": "#E8F5E9",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": false,
+    "background_color": null,
+    "alignment": 8,
+    "margin_v": 44,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "vhs_distortion",
+     "phase": "continuous",
+     "duration_ms": 3000,
+     "intensity": 0.8,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "vhs-playback",
+   "name": "VHS Playback",
+   "category": "vhs",
+   "usage": "PLAY-style retro captions, top-left",
+   "style": {
+    "font_family": "Share Tech Mono",
+    "font_size": 38,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": false,
+    "background_color": null,
+    "alignment": 7,
+    "margin_v": 40,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "flicker",
+     "phase": "entrance",
+     "duration_ms": 600,
+     "intensity": 0.7,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "retro-pixel-8bit",
+   "name": "Retro Pixel 8-Bit",
+   "category": "retro pixel",
+   "usage": "Arcade and 8-bit game captions",
+   "style": {
+    "font_family": "Press Start 2P",
+    "font_size": 34,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFD500",
+    "outline": 4,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 76,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "pixel_reveal",
+     "phase": "entrance",
+     "duration_ms": 700,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "retro-pixel-green",
+   "name": "Retro Pixel \u2014 Game Boy",
+   "category": "retro pixel",
+   "usage": "Handheld-green pixel captions",
+   "style": {
+    "font_family": "Press Start 2P",
+    "font_size": 32,
+    "bold": false,
+    "color": "#9BBC0F",
+    "highlight_color": "#E0F8D0",
+    "outline": 4,
+    "outline_color": "#0F380F",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#0F380F",
+    "alignment": 2,
+    "margin_v": 70,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "typewriter",
+     "phase": "entrance",
+     "duration_ms": 1100,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "retro-arcade-neon",
+   "name": "Retro Arcade Neon",
+   "category": "retro pixel",
+   "usage": "Neon arcade cabinet captions",
+   "style": {
+    "font_family": "Bungee Shade",
+    "font_size": 52,
+    "bold": false,
+    "color": "#FF6EC7",
+    "highlight_color": "#6EE7FF",
+    "outline": 5,
+    "outline_color": "#1A0533",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 86,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "neon_flicker",
+     "phase": "entrance",
+     "duration_ms": 900,
+     "intensity": 1.1,
+     "delay_ms": 0,
+     "easing": "linear"
+    },
+    {
+     "name": "pop",
+     "phase": "entrance",
+     "duration_ms": 300,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "retro-terminal",
+   "name": "Retro Terminal",
+   "category": "retro pixel",
+   "usage": "Green-screen terminal text",
+   "style": {
+    "font_family": "IBM Plex Mono",
+    "font_size": 40,
+    "bold": false,
+    "color": "#33FF66",
+    "highlight_color": "#33FF66",
+    "outline": 1,
+    "outline_color": "#001A06",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#000000",
+    "alignment": 1,
+    "margin_v": 48,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "digital_typing",
+     "phase": "entrance",
+     "duration_ms": 1300,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "anime-bold-sub",
+   "name": "Anime Bold Subtitles",
+   "category": "anime",
+   "usage": "Fansub-style bold anime captions",
+   "style": {
+    "font_family": "M PLUS Rounded 1c",
+    "font_size": 46,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFD54F",
+    "outline": 5,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 62,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "pop",
+     "phase": "entrance",
+     "duration_ms": 220,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "anime-manga-sfx",
+   "name": "Manga SFX",
+   "category": "comic sfx",
+   "usage": "Oversized manga sound-effect words",
+   "style": {
+    "font_family": "Bangers",
+    "font_size": 88,
+    "bold": true,
+    "color": "#FFD500",
+    "highlight_color": "#FF5252",
+    "outline": 9,
+    "outline_color": "#000000",
+    "shadow": 4,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "stamp",
+     "phase": "entrance",
+     "duration_ms": 350,
+     "intensity": 1.4,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    },
+    {
+     "name": "rotation",
+     "phase": "entrance",
+     "duration_ms": 350,
+     "intensity": 0.6,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "comic-sfx-boom",
+   "name": "Comic SFX \u2014 Boom",
+   "category": "comic sfx",
+   "usage": "Comic-book impact words",
+   "style": {
+    "font_family": "Luckiest Guy",
+    "font_size": 92,
+    "bold": true,
+    "color": "#FF5252",
+    "highlight_color": "#FFD500",
+    "outline": 10,
+    "outline_color": "#000000",
+    "shadow": 4,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "impact",
+     "phase": "entrance",
+     "duration_ms": 320,
+     "intensity": 1.5,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    },
+    {
+     "name": "shake",
+     "phase": "continuous",
+     "duration_ms": 700,
+     "intensity": 0.7,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "comic-speech-bubble",
+   "name": "Comic Speech Bubble",
+   "category": "comic sfx",
+   "usage": "Rounded bubble-style dialogue captions",
+   "style": {
+    "font_family": "Comic Neue",
+    "font_size": 44,
+    "bold": true,
+    "color": "#111111",
+    "highlight_color": "#111111",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#FFFFFF",
+    "alignment": 2,
+    "margin_v": 66,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "elastic_bounce",
+     "phase": "entrance",
+     "duration_ms": 700,
+     "intensity": 1.1,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "anime-title-card",
+   "name": "Anime Title Card",
+   "category": "anime",
+   "usage": "Episode title cards, vertical-drama feel",
+   "style": {
+    "font_family": "Zen Kaku Gothic New",
+    "font_size": 50,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 1,
+    "margin_v": 54,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "mask_reveal",
+     "phase": "entrance",
+     "duration_ms": 800,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "esports-pro",
+   "name": "Esports Pro",
+   "category": "esports",
+   "usage": "Tournament broadcast captions",
+   "style": {
+    "font_family": "Rajdhani",
+    "font_size": 48,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#00B0FF",
+    "outline": 3,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#0A1428",
+    "alignment": 2,
+    "margin_v": 68,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "slide",
+     "phase": "entrance",
+     "duration_ms": 280,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "esports-caster-desk",
+   "name": "Esports Caster Desk",
+   "category": "esports",
+   "usage": "Caster commentary strap, bottom-left",
+   "style": {
+    "font_family": "Barlow Semi Condensed",
+    "font_size": 42,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFC400",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#111111",
+    "alignment": 1,
+    "margin_v": 42,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "wipe",
+     "phase": "entrance",
+     "duration_ms": 400,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "fps-tactical-hud",
+   "name": "FPS Tactical HUD",
+   "category": "fps tactical",
+   "usage": "HUD-style tactical callouts, top-left",
+   "style": {
+    "font_family": "Share Tech Mono",
+    "font_size": 36,
+    "bold": false,
+    "color": "#A5D6A7",
+    "highlight_color": "#FFFFFF",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": false,
+    "background_color": null,
+    "alignment": 7,
+    "margin_v": 38,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "digital_typing",
+     "phase": "entrance",
+     "duration_ms": 800,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "fps-tactical-alert",
+   "name": "FPS Tactical Alert",
+   "category": "fps tactical",
+   "usage": "Warning/alert HUD text, top-centre",
+   "style": {
+    "font_family": "Quantico",
+    "font_size": 40,
+    "bold": true,
+    "color": "#FF5252",
+    "highlight_color": "#FFFFFF",
+    "outline": 3,
+    "outline_color": "#330000",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#1A0000",
+    "alignment": 8,
+    "margin_v": 40,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "flicker",
+     "phase": "continuous",
+     "duration_ms": 1200,
+     "intensity": 0.9,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "damage-numbers",
+   "name": "Damage Numbers",
+   "category": "game overlays",
+   "usage": "Floating damage-number callouts",
+   "style": {
+    "font_family": "Teko",
+    "font_size": 62,
+    "bold": true,
+    "color": "#FFD54F",
+    "highlight_color": "#FF5252",
+    "outline": 5,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "floating",
+     "phase": "continuous",
+     "duration_ms": 1200,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    },
+    {
+     "name": "scale",
+     "phase": "entrance",
+     "duration_ms": 200,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "fade",
+     "phase": "exit",
+     "duration_ms": 300,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "kill-counter",
+   "name": "Kill Counter",
+   "category": "game overlays",
+   "usage": "Kill-feed style counter text",
+   "style": {
+    "font_family": "Black Ops One",
+    "font_size": 44,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FF1744",
+    "outline": 4,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#14060A",
+    "alignment": 9,
+    "margin_v": 36,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "pop",
+     "phase": "entrance",
+     "duration_ms": 200,
+     "intensity": 1.3,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "combo-counter",
+   "name": "Combo Counter",
+   "category": "game overlays",
+   "usage": "Combo multiplier callouts, right side",
+   "style": {
+    "font_family": "Bungee",
+    "font_size": 56,
+    "bold": true,
+    "color": "#FF9100",
+    "highlight_color": "#FFFFFF",
+    "outline": 6,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 6,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "elastic_bounce",
+     "phase": "entrance",
+     "duration_ms": 600,
+     "intensity": 1.3,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "pulse",
+     "phase": "continuous",
+     "duration_ms": 1500,
+     "intensity": 0.8,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "achievement-unlocked",
+   "name": "Achievement Unlocked",
+   "category": "game overlays",
+   "usage": "Achievement/toast notification style",
+   "style": {
+    "font_family": "Inter",
+    "font_size": 40,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#AEEA00",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#1B2A12",
+    "alignment": 8,
+    "margin_v": 42,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "slide",
+     "phase": "entrance",
+     "duration_ms": 350,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "slide",
+     "phase": "exit",
+     "duration_ms": 350,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    }
+   ]
+  },
+  {
+   "id": "character-intro",
+   "name": "Character Introduction",
+   "category": "character intros",
+   "usage": "Name + title reveal for characters",
+   "style": {
+    "font_family": "Cinzel Decorative",
+    "font_size": 54,
+    "bold": false,
+    "color": "#F5E9C9",
+    "highlight_color": "#F5E9C9",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 1,
+    "margin_v": 58,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "mask_reveal",
+     "phase": "entrance",
+     "duration_ms": 900,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "tracking_reveal",
+     "phase": "entrance",
+     "duration_ms": 900,
+     "intensity": 0.7,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "location-intro-type",
+   "name": "Location Introduction \u2014 Terminal",
+   "category": "location intros",
+   "usage": "Typed location cards for tactical/sci-fi",
+   "style": {
+    "font_family": "Space Mono",
+    "font_size": 40,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#7CFC00",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 1,
+    "margin_v": 52,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "typewriter",
+     "phase": "entrance",
+     "duration_ms": 1000,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "news-ticker",
+   "name": "News Ticker",
+   "category": "news",
+   "usage": "Scrolling-style ticker strap (static in ASS)",
+   "style": {
+    "font_family": "Roboto Condensed",
+    "font_size": 38,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#B71C1C",
+    "alignment": 1,
+    "margin_v": 30,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "slide",
+     "phase": "entrance",
+     "duration_ms": 500,
+     "intensity": 1.4,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "news-breaking",
+   "name": "Breaking News",
+   "category": "news",
+   "usage": "Breaking-news strap",
+   "style": {
+    "font_family": "Barlow",
+    "font_size": 44,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFEB3B",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#7F0000",
+    "alignment": 1,
+    "margin_v": 38,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "wipe",
+     "phase": "entrance",
+     "duration_ms": 350,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "pulse",
+     "phase": "continuous",
+     "duration_ms": 1800,
+     "intensity": 0.4,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "news-lower-third",
+   "name": "News Lower Third",
+   "category": "lower thirds",
+   "usage": "Standard broadcast lower third",
+   "style": {
+    "font_family": "Roboto",
+    "font_size": 40,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#0D47A1",
+    "alignment": 1,
+    "margin_v": 32,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "slide",
+     "phase": "entrance",
+     "duration_ms": 400,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "slide",
+     "phase": "exit",
+     "duration_ms": 300,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    }
+   ]
+  },
+  {
+   "id": "censored-dialogue",
+   "name": "Censored Dialogue",
+   "category": "dialogue",
+   "usage": "Bleeped/profanity-masked captions with glitch hit",
+   "style": {
+    "font_family": "Rubik",
+    "font_size": 46,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FF5252",
+    "outline": 4,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#000000",
+    "alignment": 2,
+    "margin_v": 68,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "glitch",
+     "phase": "entrance",
+     "duration_ms": 400,
+     "intensity": 0.9,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "question-caption",
+   "name": "Question Caption",
+   "category": "dialogue",
+   "usage": "Questions get a curious tilt and pop",
+   "style": {
+    "font_family": "Nunito Sans",
+    "font_size": 46,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#81D4FA",
+    "outline": 4,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 66,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "pop",
+     "phase": "entrance",
+     "duration_ms": 300,
+     "intensity": 1.1,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "rotation",
+     "phase": "entrance",
+     "duration_ms": 300,
+     "intensity": 0.4,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "dramatic-reveal",
+   "name": "Dramatic Reveal",
+   "category": "dramatic",
+   "usage": "Slow dramatic line reveals",
+   "style": {
+    "font_family": "Playfair Display",
+    "font_size": 56,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#E0C084",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "blur_reveal",
+     "phase": "entrance",
+     "duration_ms": 1300,
+     "intensity": 1.1,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    },
+    {
+     "name": "scale",
+     "phase": "entrance",
+     "duration_ms": 1300,
+     "intensity": 0.5,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  },
+  {
+   "id": "dramatic-scatter",
+   "name": "Dramatic Scatter-In",
+   "category": "dramatic",
+   "usage": "Letters scatter together for reveals",
+   "style": {
+    "font_family": "Sora",
+    "font_size": 50,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 3,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "text_scattering",
+     "phase": "entrance",
+     "duration_ms": 900,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "opening-title-bold",
+   "name": "Opening Title \u2014 Bold",
+   "category": "opening titles",
+   "usage": "Main opening title, gaming channel style",
+   "style": {
+    "font_family": "Bebas Neue",
+    "font_size": 88,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFD500",
+    "outline": 4,
+    "outline_color": "#000000",
+    "shadow": 3,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "tracking_reveal",
+     "phase": "entrance",
+     "duration_ms": 800,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 800,
+     "intensity": 0.8,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "opening-title-stamp",
+   "name": "Opening Title \u2014 Stamp",
+   "category": "opening titles",
+   "usage": "Stamped logo-style title",
+   "style": {
+    "font_family": "Alfa Slab One",
+    "font_size": 76,
+    "bold": true,
+    "color": "#FFD500",
+    "highlight_color": "#FFFFFF",
+    "outline": 6,
+    "outline_color": "#000000",
+    "shadow": 3,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "stamp",
+     "phase": "entrance",
+     "duration_ms": 450,
+     "intensity": 1.3,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    },
+    {
+     "name": "rotation",
+     "phase": "entrance",
+     "duration_ms": 450,
+     "intensity": 0.5,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "end-card-clean",
+   "name": "End Card \u2014 Clean",
+   "category": "end cards",
+   "usage": "End-screen text block",
+   "style": {
+    "font_family": "Poppins",
+    "font_size": 44,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#111111",
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 600,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  },
+  {
+   "id": "credits-scroll-style",
+   "name": "Credits \u2014 Elegant",
+   "category": "credits",
+   "usage": "Static elegant credit lines",
+   "style": {
+    "font_family": "Marcellus",
+    "font_size": 40,
+    "bold": false,
+    "color": "#EDEDED",
+    "highlight_color": "#EDEDED",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 800,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    },
+    {
+     "name": "fade",
+     "phase": "exit",
+     "duration_ms": 800,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  },
+  {
+   "id": "credits-typewriter",
+   "name": "Credits \u2014 Typewriter",
+   "category": "credits",
+   "usage": "Typed credit lines for indie/documentary pieces",
+   "style": {
+    "font_family": "IBM Plex Mono",
+    "font_size": 38,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 50,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "typewriter",
+     "phase": "entrance",
+     "duration_ms": 1500,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "countdown-timer",
+   "name": "Countdown Timer",
+   "category": "countdowns",
+   "usage": "Big countdown numerals",
+   "style": {
+    "font_family": "Orbitron",
+    "font_size": 96,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#00E5FF",
+    "outline": 6,
+    "outline_color": "#000000",
+    "shadow": 3,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "impact",
+     "phase": "entrance",
+     "duration_ms": 300,
+     "intensity": 1.3,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    },
+    {
+     "name": "pulse",
+     "phase": "continuous",
+     "duration_ms": 1000,
+     "intensity": 0.7,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "countdown-retro",
+   "name": "Countdown \u2014 Retro",
+   "category": "countdowns",
+   "usage": "Arcade countdown numerals",
+   "style": {
+    "font_family": "Press Start 2P",
+    "font_size": 64,
+    "bold": true,
+    "color": "#FFD500",
+    "highlight_color": "#FF5252",
+    "outline": 5,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "pixel_reveal",
+     "phase": "entrance",
+     "duration_ms": 400,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "luxury-ad-serif",
+   "name": "Luxury Ad \u2014 Serif",
+   "category": "luxury ads",
+   "usage": "High-end product film text",
+   "style": {
+    "font_family": "Italiana",
+    "font_size": 54,
+    "bold": false,
+    "color": "#F5EFE0",
+    "highlight_color": "#C9A227",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "cinematic_reveal",
+     "phase": "entrance",
+     "duration_ms": 1500,
+     "intensity": 0.9,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  },
+  {
+   "id": "luxury-ad-minimal",
+   "name": "Luxury Ad \u2014 Minimal Sans",
+   "category": "luxury ads",
+   "usage": "Quiet minimal luxury strap",
+   "style": {
+    "font_family": "Tenor Sans",
+    "font_size": 40,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 54,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "tracking_reveal",
+     "phase": "entrance",
+     "duration_ms": 1100,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  },
+  {
+   "id": "product-callout",
+   "name": "Product Callout",
+   "category": "product",
+   "usage": "Feature callout labels for reviews/unboxings",
+   "style": {
+    "font_family": "Space Grotesk",
+    "font_size": 42,
+    "bold": true,
+    "color": "#111111",
+    "highlight_color": "#111111",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#FFEB3B",
+    "alignment": 1,
+    "margin_v": 44,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "slide",
+     "phase": "entrance",
+     "duration_ms": 300,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "pop",
+     "phase": "entrance",
+     "duration_ms": 300,
+     "intensity": 0.8,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "product-price-tag",
+   "name": "Product Price Tag",
+   "category": "product",
+   "usage": "Price-tag style callouts",
+   "style": {
+    "font_family": "Barlow Condensed",
+    "font_size": 52,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 3,
+    "outline_color": "#B71C1C",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#B71C1C",
+    "alignment": 6,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "stamp",
+     "phase": "entrance",
+     "duration_ms": 350,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    }
+   ]
+  },
+  {
+   "id": "social-hook-bold",
+   "name": "Social Hook \u2014 Bold",
+   "category": "social hooks",
+   "usage": "First-3-seconds hook text for Shorts/Reels",
+   "style": {
+    "font_family": "Montserrat",
+    "font_size": 62,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFEA00",
+    "outline": 7,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": true,
+    "background_color": "#000000",
+    "alignment": 8,
+    "margin_v": 120,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "pop",
+     "phase": "entrance",
+     "duration_ms": 250,
+     "intensity": 1.3,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "word_stagger",
+     "phase": "entrance",
+     "duration_ms": 700,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "social-hook-question",
+   "name": "Social Hook \u2014 Question",
+   "category": "social hooks",
+   "usage": "Question hooks that tease the payoff",
+   "style": {
+    "font_family": "Figtree",
+    "font_size": 54,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#00E5FF",
+    "outline": 5,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 8,
+    "margin_v": 110,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "character_stagger",
+     "phase": "entrance",
+     "duration_ms": 800,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "cta-subscribe",
+   "name": "CTA \u2014 Subscribe",
+   "category": "cta",
+   "usage": "Subscribe call-to-action strap",
+   "style": {
+    "font_family": "Poppins",
+    "font_size": 46,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 2,
+    "outline_color": "#7F0000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#C62828",
+    "alignment": 2,
+    "margin_v": 74,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "bounce",
+     "phase": "entrance",
+     "duration_ms": 500,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "pulse",
+     "phase": "continuous",
+     "duration_ms": 1600,
+     "intensity": 0.6,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "cta-comment",
+   "name": "CTA \u2014 Comment Prompt",
+   "category": "cta",
+   "usage": "Comment-bait question strap",
+   "style": {
+    "font_family": "Work Sans",
+    "font_size": 44,
+    "bold": true,
+    "color": "#111111",
+    "highlight_color": "#111111",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#FFD54F",
+    "alignment": 1,
+    "margin_v": 40,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "slide",
+     "phase": "entrance",
+     "duration_ms": 350,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "vlog-handwritten",
+   "name": "Vlog Handwritten",
+   "category": "vlogs",
+   "usage": "Handwritten-feel vlog captions",
+   "style": {
+    "font_family": "Short Stack",
+    "font_size": 46,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFE082",
+    "outline": 3,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 68,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 350,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "floating",
+     "phase": "continuous",
+     "duration_ms": 3000,
+     "intensity": 0.4,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "vlog-pop",
+   "name": "Vlog Pop",
+   "category": "vlogs",
+   "usage": "Bright rounded vlog captions",
+   "style": {
+    "font_family": "Baloo 2",
+    "font_size": 50,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FF8A80",
+    "outline": 5,
+    "outline_color": "#402020",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 72,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "pop",
+     "phase": "entrance",
+     "duration_ms": 280,
+     "intensity": 1.1,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "story-narration",
+   "name": "Story Narration",
+   "category": "storytelling",
+   "usage": "Narration captions for storytime videos",
+   "style": {
+    "font_family": "Libre Baskerville",
+    "font_size": 44,
+    "bold": false,
+    "color": "#F5EFE6",
+    "highlight_color": "#F5EFE6",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 58,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 500,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    },
+    {
+     "name": "line_stagger",
+     "phase": "entrance",
+     "duration_ms": 900,
+     "intensity": 0.8,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "education-chalkboard",
+   "name": "Education \u2014 Chalkboard",
+   "category": "education",
+   "usage": "Chalk-style lesson captions",
+   "style": {
+    "font_family": "Gochi Hand",
+    "font_size": 46,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 1,
+    "outline_color": "#1B2A1B",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#224422",
+    "alignment": 2,
+    "margin_v": 60,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "typewriter",
+     "phase": "entrance",
+     "duration_ms": 1200,
+     "intensity": 0.9,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "education-clean",
+   "name": "Education \u2014 Clean",
+   "category": "education",
+   "usage": "Tutorial captions with step emphasis",
+   "style": {
+    "font_family": "Public Sans",
+    "font_size": 44,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#A5D6A7",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#10241a",
+    "alignment": 2,
+    "margin_v": 58,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "progressive_highlight",
+     "phase": "continuous",
+     "duration_ms": 1000,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "tutorial-step-callout",
+   "name": "Tutorial Step Callout",
+   "category": "education",
+   "usage": "Numbered-step callouts, left aligned",
+   "style": {
+    "font_family": "JetBrains Mono",
+    "font_size": 40,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#00E5FF",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#0B1220",
+    "alignment": 1,
+    "margin_v": 46,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "slide",
+     "phase": "entrance",
+     "duration_ms": 300,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "reaction-big",
+   "name": "Reaction \u2014 Big Face Energy",
+   "category": "reactions",
+   "usage": "Oversized reaction captions",
+   "style": {
+    "font_family": "Titan One",
+    "font_size": 64,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFAB00",
+    "outline": 7,
+    "outline_color": "#000000",
+    "shadow": 3,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 100,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "elastic_bounce",
+     "phase": "entrance",
+     "duration_ms": 650,
+     "intensity": 1.4,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "reaction-deadpan",
+   "name": "Reaction \u2014 Deadpan",
+   "category": "reactions",
+   "usage": "Flat deadpan reaction text, small and low",
+   "style": {
+    "font_family": "Roboto Mono",
+    "font_size": 38,
+    "bold": false,
+    "color": "#CCCCCC",
+    "highlight_color": "#CCCCCC",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 44,
+    "text_transform": "lowercase"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 200,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "sports-highlight",
+   "name": "Sports Highlight",
+   "category": "sports",
+   "usage": "Sports highlight captions and scores",
+   "style": {
+    "font_family": "Saira Condensed",
+    "font_size": 52,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFC400",
+    "outline": 4,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#0D2137",
+    "alignment": 1,
+    "margin_v": 44,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "slide",
+     "phase": "entrance",
+     "duration_ms": 300,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "stretch",
+     "phase": "entrance",
+     "duration_ms": 300,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "sports-scorebug",
+   "name": "Sports Scorebug",
+   "category": "sports",
+   "usage": "Scorebug-style strap, top-left",
+   "style": {
+    "font_family": "Barlow",
+    "font_size": 40,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 0,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#111111",
+    "alignment": 7,
+    "margin_v": 36,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "wipe",
+     "phase": "entrance",
+     "duration_ms": 300,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "fitness-motivational",
+   "name": "Fitness Motivational",
+   "category": "fitness",
+   "usage": "Hard-hitting fitness captions",
+   "style": {
+    "font_family": "Anton",
+    "font_size": 60,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FF5722",
+    "outline": 5,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "impact",
+     "phase": "entrance",
+     "duration_ms": 350,
+     "intensity": 1.3,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    },
+    {
+     "name": "motion_trails",
+     "phase": "entrance",
+     "duration_ms": 600,
+     "intensity": 0.7,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "travel-postcard",
+   "name": "Travel Postcard",
+   "category": "travel",
+   "usage": "Postcard-style travel titles",
+   "style": {
+    "font_family": "Gochi Hand",
+    "font_size": 52,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFE082",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 1,
+    "margin_v": 56,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 700,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    },
+    {
+     "name": "rotation",
+     "phase": "entrance",
+     "duration_ms": 700,
+     "intensity": 0.5,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "cooking-recipe",
+   "name": "Cooking Recipe Card",
+   "category": "food",
+   "usage": "Recipe step captions",
+   "style": {
+    "font_family": "DM Sans",
+    "font_size": 44,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#A5D6A7",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#1E2B1E",
+    "alignment": 2,
+    "margin_v": 60,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 250,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "tech-review",
+   "name": "Tech Review",
+   "category": "tech",
+   "usage": "Spec and review callouts",
+   "style": {
+    "font_family": "Space Grotesk",
+    "font_size": 44,
+    "bold": false,
+    "color": "#E8F5E9",
+    "highlight_color": "#00E5FF",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": true,
+    "background_color": "#0A0F14",
+    "alignment": 2,
+    "margin_v": 62,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "blur_reveal",
+     "phase": "entrance",
+     "duration_ms": 450,
+     "intensity": 0.9,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "unboxing-hype",
+   "name": "Unboxing Hype",
+   "category": "unboxing",
+   "usage": "Excited unboxing captions",
+   "style": {
+    "font_family": "Bungee",
+    "font_size": 54,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FF4081",
+    "outline": 6,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 84,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "bounce",
+     "phase": "entrance",
+     "duration_ms": 500,
+     "intensity": 1.3,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "wedding-elegant",
+   "name": "Wedding Elegant",
+   "category": "events",
+   "usage": "Wedding film titles and captions",
+   "style": {
+    "font_family": "Bellefair",
+    "font_size": 56,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#E8C87A",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "cinematic_reveal",
+     "phase": "entrance",
+     "duration_ms": 1400,
+     "intensity": 0.8,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  },
+  {
+   "id": "motivational-quote",
+   "name": "Motivational Quote",
+   "category": "motivational",
+   "usage": "Centred quote cards",
+   "style": {
+    "font_family": "Cinzel",
+    "font_size": 50,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFD54F",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 900,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    },
+    {
+     "name": "scale",
+     "phase": "entrance",
+     "duration_ms": 900,
+     "intensity": 0.6,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  },
+  {
+   "id": "speedrun-timer",
+   "name": "Speedrun Timer",
+   "category": "speedrunning",
+   "usage": "Split/timer style text",
+   "style": {
+    "font_family": "Share Tech Mono",
+    "font_size": 44,
+    "bold": false,
+    "color": "#7CFC00",
+    "highlight_color": "#FF5252",
+    "outline": 2,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": true,
+    "background_color": "#000000",
+    "alignment": 9,
+    "margin_v": 34,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "pop",
+     "phase": "entrance",
+     "duration_ms": 150,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "minecraft-pixel",
+   "name": "Minecraft Pixel",
+   "category": "sandbox gaming",
+   "usage": "Blocky sandbox-game captions",
+   "style": {
+    "font_family": "Pixelify Sans",
+    "font_size": 44,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#8BC34A",
+    "outline": 5,
+    "outline_color": "#1B2A10",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 74,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "pixel_reveal",
+     "phase": "entrance",
+     "duration_ms": 600,
+     "intensity": 1.1,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "fps-headshot",
+   "name": "FPS Headshot Callout",
+   "category": "fps tactical",
+   "usage": "Headshot/kill callout text",
+   "style": {
+    "font_family": "Black Ops One",
+    "font_size": 58,
+    "bold": false,
+    "color": "#FF5252",
+    "highlight_color": "#FFFFFF",
+    "outline": 6,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "impact",
+     "phase": "entrance",
+     "duration_ms": 260,
+     "intensity": 1.4,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    },
+    {
+     "name": "fade",
+     "phase": "exit",
+     "duration_ms": 350,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "horror-jumpscare",
+   "name": "Horror Jumpscare",
+   "category": "horror",
+   "usage": "Jumpscare moment text \u2014 sudden and huge",
+   "style": {
+    "font_family": "Nosifer",
+    "font_size": 70,
+    "bold": false,
+    "color": "#FF0000",
+    "highlight_color": "#FFFFFF",
+    "outline": 6,
+    "outline_color": "#000000",
+    "shadow": 3,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "stamp",
+     "phase": "entrance",
+     "duration_ms": 220,
+     "intensity": 1.6,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    },
+    {
+     "name": "shake",
+     "phase": "continuous",
+     "duration_ms": 900,
+     "intensity": 1.3,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "anime-shonen-title",
+   "name": "Anime Shonen Title",
+   "category": "anime",
+   "usage": "Shonen battle title cards",
+   "style": {
+    "font_family": "Dela Gothic One",
+    "font_size": 62,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FF9100",
+    "outline": 5,
+    "outline_color": "#000000",
+    "shadow": 3,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "slam",
+     "phase": "entrance",
+     "duration_ms": 400,
+     "intensity": 1.3,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    }
+   ]
+  },
+  {
+   "id": "retro-vhs-date",
+   "name": "VHS Date Stamp",
+   "category": "vhs",
+   "usage": "Camcorder date-stamp style captions",
+   "style": {
+    "font_family": "VT323",
+    "font_size": 40,
+    "bold": false,
+    "color": "#FFFFFF",
+    "highlight_color": "#FFFFFF",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 0,
+    "background": false,
+    "background_color": null,
+    "alignment": 3,
+    "margin_v": 40,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "flicker",
+     "phase": "continuous",
+     "duration_ms": 2500,
+     "intensity": 0.5,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "gaming-montage-beat",
+   "name": "Montage Beat Hit",
+   "category": "montages",
+   "usage": "Beat-synced montage captions",
+   "style": {
+    "font_family": "Russo One",
+    "font_size": 58,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#00E5FF",
+    "outline": 6,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": false,
+    "background_color": null,
+    "alignment": 2,
+    "margin_v": 88,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "impact",
+     "phase": "entrance",
+     "duration_ms": 240,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "ease-in"
+    },
+    {
+     "name": "motion_trails",
+     "phase": "entrance",
+     "duration_ms": 500,
+     "intensity": 0.8,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    }
+   ]
+  },
+  {
+   "id": "challenge-countdown-hook",
+   "name": "Challenge Hook",
+   "category": "social hooks",
+   "usage": "Challenge-video hook with urgency",
+   "style": {
+    "font_family": "Archivo Black",
+    "font_size": 60,
+    "bold": true,
+    "color": "#FFFFFF",
+    "highlight_color": "#FF1744",
+    "outline": 7,
+    "outline_color": "#000000",
+    "shadow": 2,
+    "background": true,
+    "background_color": "#000000",
+    "alignment": 8,
+    "margin_v": 116,
+    "text_transform": "uppercase"
+   },
+   "animations": [
+    {
+     "name": "elastic_bounce",
+     "phase": "entrance",
+     "duration_ms": 600,
+     "intensity": 1.2,
+     "delay_ms": 0,
+     "easing": "ease-out"
+    },
+    {
+     "name": "pulse",
+     "phase": "continuous",
+     "duration_ms": 1400,
+     "intensity": 0.7,
+     "delay_ms": 0,
+     "easing": "linear"
+    }
+   ]
+  },
+  {
+   "id": "documentary-quote",
+   "name": "Documentary Quote",
+   "category": "documentary",
+   "usage": "Pull-quote captions for documentaries",
+   "style": {
+    "font_family": "Prata",
+    "font_size": 46,
+    "bold": false,
+    "color": "#F5EFE0",
+    "highlight_color": "#E8C87A",
+    "outline": 1,
+    "outline_color": "#000000",
+    "shadow": 1,
+    "background": false,
+    "background_color": null,
+    "alignment": 5,
+    "margin_v": 0,
+    "text_transform": "none"
+   },
+   "animations": [
+    {
+     "name": "fade",
+     "phase": "entrance",
+     "duration_ms": 700,
+     "intensity": 1.0,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    },
+    {
+     "name": "tracking_reveal",
+     "phase": "entrance",
+     "duration_ms": 700,
+     "intensity": 0.5,
+     "delay_ms": 0,
+     "easing": "ease-in-out"
+    }
+   ]
+  }
+ ]
+}

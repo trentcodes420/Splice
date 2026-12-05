@@ -1,0 +1,5 @@
+{"t": "2026-12-01T23:27:38+00:00", "event": "project.create", "detail": {"id": "9b3c554b18d14c548fb955d8e6b25186", "name": "Browser session"}}
+{"t": "2026-12-01T23:27:57+00:00", "event": "media.import", "detail": {"project_id": "9b3c554b18d14c548fb955d8e6b25186", "count": 1}}
+{"t": "2026-12-01T23:28:03+00:00", "event": "edit", "detail": {"project_id": "9b3c554b18d14c548fb955d8e6b25186", "model": "deterministic", "quality": "fast"}}
+{"t": "2026-12-01T23:28:09+00:00", "event": "render", "detail": {"project_id": "9b3c554b18d14c548fb955d8e6b25186", "preset": "preview", "path": "/Users/trentotten/Splice./.runtime/projects/9b3c554b18d14c548fb955d8e6b25186/exports/preview-75576be4.mp4"}}
+{"t": "2026-12-01T23:56:29+00:00", "event": "clips.discover", "detail": {"project_id": "9b3c554b18d14c548fb955d8e6b25186", "count": 2, "quality": "fast"}}

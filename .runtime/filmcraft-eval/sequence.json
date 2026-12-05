@@ -1,0 +1,311 @@
+{
+  "audio": [
+    {
+      "enabled": true,
+      "id": 3,
+      "items": [
+        {
+          "clip": 7,
+          "customLabelColor": null,
+          "duration": 2032128000000,
+          "durationFrames": 200,
+          "effects": [
+            {
+              "effect": "volume",
+              "enabled": true,
+              "masks": 0,
+              "params": {
+                "bypass": {
+                  "keyframes": 0,
+                  "value": "Bool(false)"
+                },
+                "level": {
+                  "keyframes": 0,
+                  "value": "Float(0.0)"
+                }
+              }
+            },
+            {
+              "effect": "channel_volume",
+              "enabled": true,
+              "masks": 0,
+              "params": {
+                "bypass": {
+                  "keyframes": 0,
+                  "value": "Bool(false)"
+                },
+                "left": {
+                  "keyframes": 0,
+                  "value": "Float(0.0)"
+                },
+                "right": {
+                  "keyframes": 0,
+                  "value": "Float(0.0)"
+                }
+              }
+            },
+            {
+              "effect": "panner",
+              "enabled": true,
+              "masks": 0,
+              "params": {
+                "balance": {
+                  "keyframes": 0,
+                  "value": "Float(0.0)"
+                }
+              }
+            }
+          ],
+          "enabled": true,
+          "end": 2032128000000,
+          "endFrame": 200,
+          "gainDb": 0.0,
+          "item": 1,
+          "label": "Iris",
+          "link": 5,
+          "maintainPitch": false,
+          "name": "session.mov",
+          "reverse": false,
+          "sourceIn": 0,
+          "sourceOut": 2032128000000,
+          "speed": 1.0,
+          "start": 0,
+          "startFrame": 0
+        }
+      ],
+      "label": null,
+      "locked": false,
+      "muted": false,
+      "name": "Audio 1",
+      "solo": false,
+      "syncLock": true,
+      "transitions": []
+    }
+  ],
+  "duration": 2032128000000,
+  "durationFrames": 200,
+  "gapSelection": null,
+  "id": 4,
+  "in": null,
+  "markers": [],
+  "name": "session",
+  "out": null,
+  "playhead": null,
+  "selection": [],
+  "settings": {
+    "audio_master": "Stereo",
+    "color": {
+      "auto_tone_map": true,
+      "wide_gamut": false,
+      "working": "Rec709"
+    },
+    "display": "Timecode",
+    "drop_frame": false,
+    "frame_rate": {
+      "den": 1,
+      "num": 25
+    },
+    "height": 180,
+    "max_bit_depth": false,
+    "max_render_quality": false,
+    "par": [
+      1,
+      1
+    ],
+    "preset": "320x180 25",
+    "preview_codec": "ProRes 422",
+    "sample_rate": 48000,
+    "width": 320,
+    "working_space": "Rec. 709"
+  },
+  "split": {
+    "audioIn": null,
+    "audioOut": null,
+    "videoIn": null,
+    "videoOut": null
+  },
+  "transitionSelection": [],
+  "video": [
+    {
+      "enabled": true,
+      "id": 2,
+      "items": [
+        {
+          "clip": 6,
+          "customLabelColor": null,
+          "duration": 1016064000000,
+          "durationFrames": 100,
+          "effects": [
+            {
+              "effect": "motion",
+              "enabled": true,
+              "masks": 0,
+              "params": {
+                "anchor": {
+                  "keyframes": 0,
+                  "value": "Vec2(Vec2 { x: 160.0, y: 90.0 })"
+                },
+                "anti_flicker": {
+                  "keyframes": 0,
+                  "value": "Float(0.0)"
+                },
+                "position": {
+                  "keyframes": 0,
+                  "value": "Vec2(Vec2 { x: 160.0, y: 90.0 })"
+                },
+                "rotation": {
+                  "keyframes": 0,
+                  "value": "Float(0.0)"
+                },
+                "scale": {
+                  "keyframes": 0,
+                  "value": "Float(100.0)"
+                },
+                "scale_width": {
+                  "keyframes": 0,
+                  "value": "Float(100.0)"
+                },
+                "uniform_scale": {
+                  "keyframes": 0,
+                  "value": "Bool(true)"
+                }
+              }
+            },
+            {
+              "effect": "opacity",
+              "enabled": true,
+              "masks": 0,
+              "params": {
+                "blend": {
+                  "keyframes": 0,
+                  "value": "Choice(0)"
+                },
+                "opacity": {
+                  "keyframes": 0,
+                  "value": "Float(100.0)"
+                }
+              }
+            },
+            {
+              "effect": "time_remap",
+              "enabled": true,
+              "masks": 0,
+              "params": {
+                "speed": {
+                  "keyframes": 0,
+                  "value": "Float(100.0)"
+                }
+              }
+            }
+          ],
+          "enabled": true,
+          "end": 1016064000000,
+          "endFrame": 100,
+          "gainDb": 0.0,
+          "item": 1,
+          "label": "Iris",
+          "link": 5,
+          "maintainPitch": false,
+          "name": "session.mov",
+          "reverse": false,
+          "sourceIn": 0,
+          "sourceOut": 1016064000000,
+          "speed": 1.0,
+          "start": 0,
+          "startFrame": 0
+        },
+        {
+          "clip": 8,
+          "customLabelColor": null,
+          "duration": 1016064000000,
+          "durationFrames": 100,
+          "effects": [
+            {
+              "effect": "motion",
+              "enabled": true,
+              "masks": 0,
+              "params": {
+                "anchor": {
+                  "keyframes": 0,
+                  "value": "Vec2(Vec2 { x: 160.0, y: 90.0 })"
+                },
+                "anti_flicker": {
+                  "keyframes": 0,
+                  "value": "Float(0.0)"
+                },
+                "position": {
+                  "keyframes": 0,
+                  "value": "Vec2(Vec2 { x: 160.0, y: 90.0 })"
+                },
+                "rotation": {
+                  "keyframes": 0,
+                  "value": "Float(0.0)"
+                },
+                "scale": {
+                  "keyframes": 0,
+                  "value": "Float(100.0)"
+                },
+                "scale_width": {
+                  "keyframes": 0,
+                  "value": "Float(100.0)"
+                },
+                "uniform_scale": {
+                  "keyframes": 0,
+                  "value": "Bool(true)"
+                }
+              }
+            },
+            {
+              "effect": "opacity",
+              "enabled": true,
+              "masks": 0,
+              "params": {
+                "blend": {
+                  "keyframes": 0,
+                  "value": "Choice(0)"
+                },
+                "opacity": {
+                  "keyframes": 0,
+                  "value": "Float(100.0)"
+                }
+              }
+            },
+            {
+              "effect": "time_remap",
+              "enabled": true,
+              "masks": 0,
+              "params": {
+                "speed": {
+                  "keyframes": 0,
+                  "value": "Float(100.0)"
+                }
+              }
+            }
+          ],
+          "enabled": true,
+          "end": 2032128000000,
+          "endFrame": 200,
+          "gainDb": 0.0,
+          "item": 1,
+          "label": "Iris",
+          "link": 9,
+          "maintainPitch": false,
+          "name": "session.mov",
+          "reverse": false,
+          "sourceIn": 1016064000000,
+          "sourceOut": 2032128000000,
+          "speed": 1.0,
+          "start": 1016064000000,
+          "startFrame": 100
+        }
+      ],
+      "label": null,
+      "locked": false,
+      "muted": false,
+      "name": "Video 1",
+      "solo": false,
+      "syncLock": true,
+      "transitions": []
+    }
+  ]
+}

@@ -72,7 +72,14 @@ class JobManager:
             result = fn(progress, cancel)
             if cancel.is_set():
                 raise Cancelled()
-            self._update(job_id, status="succeeded", progress=1, message="Finished", result=result)
+            if isinstance(result, dict) and result.get("outcome") == "BLOCKED":
+                # Phase 5: an autonomous job that could not finish
+                # honestly ends "blocked" with its reasons recorded —
+                # never as a silent success.
+                reasons = "; ".join(str(reason) for reason in result.get("reasons") or [])
+                self._update(job_id, status="blocked", progress=1, message=f"Blocked: {reasons}" if reasons else "Blocked", result=result)
+            else:
+                self._update(job_id, status="succeeded", progress=1, message="Finished", result=result)
         except Cancelled:
             self._update(job_id, status="cancelled", message="Cancelled")
         except Exception as exc:

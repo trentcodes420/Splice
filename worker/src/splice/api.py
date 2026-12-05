@@ -28,6 +28,10 @@ class ImportIn(BaseModel):
     kind: str | None = None
 
 
+class FontImportIn(BaseModel):
+    paths: list[str]
+
+
 class RelinkIn(BaseModel):
     path: str
 
@@ -93,6 +97,10 @@ class OperationIn(BaseModel):
 class RenderIn(BaseModel):
     preset: str = "preview"
     allow_hdr: bool = False
+
+
+class ExportIn(BaseModel):
+    format: str = "premiere-xml"
 
 
 class ApproveIn(BaseModel):
@@ -167,6 +175,23 @@ def create_app(data_dir: Path, token: str, inline_jobs: bool = False) -> FastAPI
     @app.get("/models")
     def models(_: Library = Depends(authorize)):
         return library.models()
+
+    @app.get("/fonts")
+    def fonts(_: Library = Depends(authorize)):
+        return library.fonts()
+
+    @app.post("/fonts")
+    def import_fonts(body: FontImportIn, lib: Library = Depends(authorize)):
+        return lib.import_fonts(body.paths)
+
+    @app.get("/fonts/registry")
+    def font_registry(_: Library = Depends(authorize)):
+        return library.font_registry()
+
+    @app.get("/fonts/{font_id}/file")
+    def font_file(font_id: str, lib: Library = Depends(authorize)):
+        path = lib.font_file(font_id)
+        return FileResponse(path, media_type=_mime(path), filename=path.name)
 
     @app.post("/projects")
     def create_project(body: ProjectIn, lib: Library = Depends(authorize)):
@@ -259,6 +284,10 @@ def create_app(data_dir: Path, token: str, inline_jobs: bool = False) -> FastAPI
     @app.get("/projects/{project_id}/renders")
     def renders(project_id: str, lib: Library = Depends(authorize)):
         return lib.list_renders(project_id)
+
+    @app.post("/projects/{project_id}/export")
+    def export(project_id: str, body: ExportIn, lib: Library = Depends(authorize)):
+        return lib.export_timeline(project_id, body.format)
 
     @app.post("/projects/{project_id}/approve")
     def approve(project_id: str, body: ApproveIn, lib: Library = Depends(authorize)):

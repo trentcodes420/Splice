@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api, fmtTime, type Job, type Profile, type Project, type Timeline } from "../api";
+import { api, fmtTime, type EndChoice, type Job, type Profile, type Project, type Timeline } from "../api";
 import { Monitor } from "./monitor";
 import { TimelineView } from "./timeline-view";
 
@@ -222,8 +222,8 @@ export function StylesPage({
           {profiles.map((profile) => (
             <button key={profile.id} type="button" className="bin-item" onClick={() => setSelected(profile)}>
               <strong>{profile.name}</strong>
-              <span className="muted">v{profile.version} · {profile.form || "long"} · dead air {profile.cutting.dead_air_tolerance_ms} ms</span>
-              <span className="muted">zoom {profile.camera.zoom_per_minute}/min · {profile.cutting.source} · {profile.references.length} references</span>
+              <span className="muted">v{profile.version} · {profile.form || "long"} · dead air {profile.cutting?.dead_air_tolerance_ms ?? "—"} ms</span>
+              <span className="muted">zoom {profile.camera?.zoom_per_minute ?? "—"}/min · {profile.cutting?.source || "template"} · {profile.references?.length ?? 0} references</span>
             </button>
           ))}
         </div>
@@ -232,8 +232,8 @@ export function StylesPage({
             <h2>{selected.name}</h2>
             <p>{selected.description}</p>
             <p className="muted">{selected.confidence?.notes}</p>
-            <p className="muted">{selected.camera.note}</p>
-            {selected.conflicts.map((conflict, index) => <p key={index}>Conflict on {conflict.field}: kept {conflict.existing}, incoming {conflict.incoming}. {conflict.resolution}</p>)}
+            <p className="muted">{selected.camera?.note}</p>
+            {(selected.conflicts ?? []).map((conflict, index) => <p key={index}>Conflict on {conflict.field}: kept {conflict.existing}, incoming {conflict.incoming}. {conflict.resolution}</p>)}
             <div className="row tight">
               <button type="button" onClick={() => void api.duplicateProfile(selected.id).then(onChange).catch((exc: Error) => onError(exc.message))}>Duplicate</button>
               <button type="button" onClick={() => void api.deleteProfile(selected.id).then(onChange).catch((exc: Error) => onError(exc.message))}>Delete</button>
@@ -395,15 +395,102 @@ export function EnginePage({
   );
 }
 
-export function PublishPage() {
+const END_CHOICE_KEY = "splice.endChoice";
+
+function loadEndChoice(): EndChoice {
+  try {
+    const saved = localStorage.getItem(END_CHOICE_KEY);
+    return saved === "upload" || saved === "premiere" || saved === "render" ? saved : "render";
+  } catch {
+    return "render";
+  }
+}
+
+export function PublishPage({
+  projectId,
+  onRenderFinal,
+  onError,
+}: {
+  projectId: string | null;
+  onRenderFinal: () => Promise<unknown>;
+  onError: (message: string) => void;
+}) {
   const [platforms, setPlatforms] = useState<{ id: string; label: string; target_ms: number; max_ms: number }[]>([]);
+  const [endChoice, setEndChoice] = useState<EndChoice>(loadEndChoice);
+  const [exportPath, setExportPath] = useState("");
+  const [busy, setBusy] = useState(false);
   useEffect(() => {
     void api.platforms().then(setPlatforms).catch(() => setPlatforms([]));
   }, []);
+
+  function choose(choice: EndChoice) {
+    setEndChoice(choice);
+    setExportPath("");
+    try {
+      localStorage.setItem(END_CHOICE_KEY, choice);
+    } catch {
+      // The choice then applies to this session only.
+    }
+  }
+
+  async function runEndChoice() {
+    if (endChoice === "upload") return; // Disabled in the UI; guarded here too.
+    setBusy(true);
+    try {
+      if (endChoice === "premiere") {
+        if (!projectId) throw new Error("Open a project first.");
+        const result = await api.exportTimeline(projectId, "premiere-xml");
+        setExportPath(result.path);
+      } else {
+        await onRenderFinal();
+      }
+    } catch (exc) {
+      onError(exc instanceof Error ? exc.message : "The chosen output failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <div className="workspace">
       <h1 className="page-title">Publish</h1>
-      <p className="secondary">Uploading, connected accounts, and scheduling are not implemented.</p>
+      <h2>When the edit is done</h2>
+      <p className="secondary">Your choice, per project — Splice never picks for you.</p>
+      <div className="end-choices" role="radiogroup" aria-label="What happens when the edit is done">
+        <label className="end-choice">
+          <input type="radio" name="end-choice" value="render" checked={endChoice === "render"} onChange={() => choose("render")} />
+          <span>
+            <strong>Just render on this Mac</strong>
+            <span className="muted">Render the final video to this MacBook and stop. Nothing leaves the machine.</span>
+          </span>
+        </label>
+        <label className="end-choice">
+          <input type="radio" name="end-choice" value="premiere" checked={endChoice === "premiere"} onChange={() => choose("premiere")} />
+          <span>
+            <strong>Export to Premiere</strong>
+            <span className="muted">Write a Premiere XML project of the timeline (the worker's export endpoint) next to the project's other exports.</span>
+          </span>
+        </label>
+        <label className="end-choice">
+          <input type="radio" name="end-choice" value="upload" checked={endChoice === "upload"} onChange={() => choose("upload")} />
+          <span>
+            <strong>Upload</strong>
+            <span className="muted">Not configured in this build — the worker has no upload route or connected account, so this choice cannot run yet.</span>
+          </span>
+        </label>
+      </div>
+      <div className="row tight">
+        <button
+          type="button"
+          className="primary"
+          disabled={busy || endChoice === "upload" || !projectId}
+          onClick={() => void runEndChoice()}
+        >
+          {endChoice === "premiere" ? "Export to Premiere" : endChoice === "upload" ? "Upload (not configured)" : "Render final"}
+        </button>
+        {endChoice === "render" && <span className="muted">Uses the same final render as the Export button in the toolbar.</span>}
+      </div>
+      {exportPath && <p className="note tight">Premiere project written: {exportPath}</p>}
       <h2>Output presets</h2>
       <p className="muted fine">These durations are the targets Clips uses. They do not publish anywhere.</p>
       {platforms.map((item) => (

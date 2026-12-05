@@ -1,0 +1,842 @@
+[
+  {
+    "n": 1,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 2.31,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 2,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.7,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 3,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.67,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 4,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.65,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 5,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.66,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 6,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.69,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 7,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.67,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 8,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.66,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 9,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.66,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 10,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.66,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 11,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.72,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 12,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.7,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 13,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.65,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 14,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.64,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 15,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.68,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 16,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.7,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 17,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.66,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 18,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.7,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 19,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.66,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  },
+  {
+    "n": 20,
+    "exit": 0,
+    "available": true,
+    "text": "the red key opens the gate",
+    "words": [
+      {
+        "text": "the",
+        "start_ms": 0,
+        "end_ms": 100
+      },
+      {
+        "text": "red",
+        "start_ms": 100,
+        "end_ms": 260
+      },
+      {
+        "text": "key",
+        "start_ms": 260,
+        "end_ms": 480
+      },
+      {
+        "text": "opens",
+        "start_ms": 480,
+        "end_ms": 840
+      },
+      {
+        "text": "the",
+        "start_ms": 840,
+        "end_ms": 1040
+      },
+      {
+        "text": "gate",
+        "start_ms": 1040,
+        "end_ms": 1300
+      }
+    ],
+    "seconds": 1.66,
+    "parent": 14133,
+    "still_parent": true,
+    "error": ""
+  }
+]

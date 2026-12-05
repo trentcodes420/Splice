@@ -1,0 +1,8 @@
+{
+  "model": "qwen3.8:27b-mlx",
+  "content": "{\"ok\": true}",
+  "eval_count": 51,
+  "eval_duration_ns": 1637572791,
+  "total_seconds": 7.02,
+  "done": true
+}

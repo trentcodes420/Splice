@@ -7,6 +7,29 @@ export type MonitorHandle = {
   step: (direction: number) => void;
 };
 
+// Platform caption safe areas — a TS mirror of the Stage 7 data in
+// worker/src/splice/platform_profiles.py (PLATFORM_PROFILES), which
+// is the source of truth. bottom_clearance / side_clearance are the
+// fractions of frame height / width the platform's own UI can cover,
+// so captions must clear those zones. If the Python values change,
+// update this table to match.
+export const PLATFORM_SAFE_AREAS: { id: string; name: string; aspect: string; bottom_clearance: number; side_clearance: number }[] = [
+  { id: "youtube-longform", name: "YouTube long-form", aspect: "16:9", bottom_clearance: 0.06, side_clearance: 0.03 },
+  { id: "youtube-shorts", name: "YouTube Shorts", aspect: "9:16", bottom_clearance: 0.18, side_clearance: 0.10 },
+  { id: "tiktok", name: "TikTok", aspect: "9:16", bottom_clearance: 0.20, side_clearance: 0.11 },
+  { id: "instagram-reels", name: "Instagram Reels", aspect: "9:16", bottom_clearance: 0.22, side_clearance: 0.11 },
+  { id: "instagram-stories", name: "Instagram Stories", aspect: "9:16", bottom_clearance: 0.16, side_clearance: 0.08 },
+  { id: "instagram-feed", name: "Instagram feed", aspect: "4:5", bottom_clearance: 0.08, side_clearance: 0.04 },
+  { id: "x", name: "X", aspect: "16:9", bottom_clearance: 0.08, side_clearance: 0.03 },
+  { id: "facebook", name: "Facebook", aspect: "16:9", bottom_clearance: 0.10, side_clearance: 0.04 },
+  { id: "twitch", name: "Twitch", aspect: "16:9", bottom_clearance: 0.07, side_clearance: 0.03 },
+  { id: "kick", name: "Kick", aspect: "16:9", bottom_clearance: 0.07, side_clearance: 0.03 },
+  { id: "landscape", name: "Traditional landscape video", aspect: "16:9", bottom_clearance: 0.05, side_clearance: 0.03 },
+  { id: "cinematic", name: "Cinematic widescreen", aspect: "21:9", bottom_clearance: 0.05, side_clearance: 0.04 },
+  { id: "square", name: "Square video", aspect: "1:1", bottom_clearance: 0.08, side_clearance: 0.04 },
+  { id: "custom", name: "Custom resolution", aspect: "custom", bottom_clearance: 0.08, side_clearance: 0.04 },
+];
+
 export function Monitor({
   title,
   src,
@@ -46,6 +69,8 @@ export function Monitor({
   const [playing, setPlaying] = useState(false);
   const [zoom, setZoom] = useState(1);
   const [guides, setGuides] = useState(false);
+  const [safePlatform, setSafePlatform] = useState("youtube-longform");
+  const safeProfile = PLATFORM_SAFE_AREAS.find((item) => item.id === safePlatform) || PLATFORM_SAFE_AREAS[0];
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [size, setSize] = useState("");
@@ -128,8 +153,19 @@ export function Monitor({
           <div className="empty-picture">{empty}</div>
         )}
         {guides && src && (
-          <div className="guides" title="Safe-area guides. These lines are not measured from the picture.">
-            <span />
+          <div className="safe-area" title={`${safeProfile.name} caption safe area. Shaded zones are where the platform UI can cover the picture.`}>
+            <div className="safe-zone bottom" style={{ height: `${safeProfile.bottom_clearance * 100}%` }} />
+            <div className="safe-zone left" style={{ width: `${safeProfile.side_clearance * 100}%` }} />
+            <div className="safe-zone right" style={{ width: `${safeProfile.side_clearance * 100}%` }} />
+            <div
+              className="safe-frame"
+              style={{
+                left: `${safeProfile.side_clearance * 100}%`,
+                right: `${safeProfile.side_clearance * 100}%`,
+                bottom: `${safeProfile.bottom_clearance * 100}%`,
+              }}
+            />
+            <span className="safe-label">{safeProfile.name} · captions clear the shaded zones</span>
           </div>
         )}
       </div>
@@ -166,6 +202,13 @@ export function Monitor({
         <button type="button" className="icon" title="Fit" aria-label="Fit" onClick={() => setZoom(1)}><Scan size={15} /></button>
         <button type="button" className={zoom === 1 ? "icon" : "icon on"} title={zoom === 1 ? "100 percent" : "200 percent"} aria-label="Playback scale" onClick={() => setZoom((value) => value === 1 ? 2 : 1)}><ZoomIn size={15} /></button>
         <button type="button" className={guides ? "icon on" : "icon"} title="Safe-area guides" aria-label="Safe-area guides" onClick={() => setGuides((value) => !value)}><Grid2x2 size={15} /></button>
+        {guides && (
+          <select aria-label="Safe-area platform" value={safePlatform} onChange={(event) => setSafePlatform(event.target.value)}>
+            {PLATFORM_SAFE_AREAS.map((item) => (
+              <option key={item.id} value={item.id}>{item.name} ({item.aspect})</option>
+            ))}
+          </select>
+        )}
         <button type="button" className="icon" title="Fullscreen" aria-label="Fullscreen" disabled={!src} onClick={() => void videoRef.current?.requestFullscreen()}><Maximize2 size={15} /></button>
       </div>
       {onMarks && marks && (

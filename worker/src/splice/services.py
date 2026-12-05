@@ -9,6 +9,7 @@ from urllib.parse import quote, urlparse
 import httpx
 
 from splice import analyze as analysis_mod
+from splice import fonts as fonts_mod
 from splice import asr, learning, media as media_mod
 from splice.learning import record_approval, record_rejection
 from splice.db import DB
@@ -24,7 +25,7 @@ from splice.clips import apply_model_decisions, offset_decision, propose_windows
 from splice.platforms import fit_frame, list_presets
 from splice.planner import interpret, models_for, plan_edit, resolve_controls
 from splice.security import assert_under, resolve_file, resolve_import, validate_public_url
-from splice.style import add_reference_measurement, blend_profiles, deep_merge, empty_body, profile_from_analysis, starters
+from splice.style import add_reference_measurement, blend_profiles, deep_merge, empty_body, normalize_profile_document, profile_from_analysis, starters
 from splice.timeline import (
     apply_operation,
     build_timeline,
@@ -32,6 +33,8 @@ from splice.timeline import (
     scale_captions,
     timeline_duration_ms,
 )
+from splice import export as export_mod
+from splice import font_library
 from splice import render as render_mod
 from splice.util import new_id, utcnow
 
@@ -77,6 +80,60 @@ class Library:
             "python": _python_version(),
         }
 
+    def fonts(self) -> list[dict]:
+        """All usable faces: the installed system catalog, user-imported
+        fonts, and the bundled registry library, in one listing.
+
+        Every face carries ``source`` — "system" (installed on this
+        machine), "user" (imported into the app data dir) or "bundled"
+        (shipped with Splice from the verified font registry, with the
+        registry metadata attached: weights, styles, variable axes,
+        categories, license and redistribution status, file path).
+        Registry families that must not ship as faces — detect-only
+        (proprietary) and verified-but-not-redistributable — never
+        appear here as bundled faces; see font_registry() for their
+        metadata. A bundled family that is also installed locally
+        keeps both faces: they are different files.
+        """
+        faces: list[dict] = []
+        user_dir = (self.data_dir / "fonts").resolve()
+        for face in fonts_mod.catalog(extra=[self.data_dir / "fonts"]):
+            source = "system"
+            try:
+                Path(face["path"]).resolve().relative_to(user_dir)
+                source = "user"
+            except (ValueError, OSError):
+                pass
+            faces.append({**face, "source": face.get("source") or source})
+        seen = {(face["family"].casefold(), face["style"].casefold(), face["path"]) for face in faces}
+        for face in font_library.bundled_faces():
+            key = (face["family"].casefold(), face["style"].casefold(), face["path"])
+            if key not in seen:
+                seen.add(key)
+                faces.append(face)
+        faces.sort(key=lambda item: (item["family"].casefold(), item["style"].casefold()))
+        return faces
+
+    def font_registry(self) -> list[dict]:
+        """Registry metadata for every known family, bundled or not.
+
+        Detect-only and verified-not-redistributable families appear
+        here (metadata only, ``available_as_face`` False) and nowhere
+        as faces.
+        """
+        return font_library.registry_metadata()
+
+    def import_fonts(self, paths: list[str]) -> list[dict]:
+        return fonts_mod.import_fonts(paths, self.data_dir)
+
+    def font_file(self, font_id: str) -> Path:
+        for face in self.fonts():
+            if face["id"] == font_id:
+                path = Path(face["path"])
+                if path.is_file():
+                    return path
+        raise ValueError("font not found")
+
     def models(self) -> dict:
         tags = self.ollama.tags()
         names = [item.get("name") for item in tags]
@@ -94,7 +151,7 @@ class Library:
                 "light": "qwen3:4b" if "qwen3:4b" in names else None,
             },
             "refused": ["qwen3.8:27b-mlx-bf16", "qwen3.8:27b-bf16", "gemma4:31b-mlx-bf16"],
-            "speech": {"installed": _whisper_installed(), "silero": False, "activity": "ffmpeg_silencedetect"},
+            "speech": {"installed": _whisper_installed(), "silero": _silero_available(), "activity": "silero_vad_onnx" if _silero_available() else "ffmpeg_silencedetect"},
         }
 
     def create_project(self, name: str, game_name: str | None = None) -> dict:
@@ -112,7 +169,26 @@ class Library:
         return self.get_project(project_id)
 
     def list_projects(self) -> list[dict]:
-        return [self._project_row(row) for row in self.db.query("SELECT * FROM projects ORDER BY updated_at DESC")]
+        projects = [self._project_row(row) for row in self.db.query("SELECT * FROM projects ORDER BY updated_at DESC")]
+        for project in projects:
+            media_rows = self.db.query("SELECT path FROM media WHERE project_id=?", (project["id"],))
+            total_bytes = 0
+            sized = 0
+            for media in media_rows:
+                try:
+                    total_bytes += Path(media["path"]).stat().st_size
+                    sized += 1
+                except OSError:
+                    continue
+            clip_row = self.db.one("SELECT COUNT(*) AS n FROM clips WHERE project_id=?", (project["id"],))
+            project["media_count"] = len(media_rows)
+            project["clips_count"] = int(clip_row["n"]) if clip_row else 0
+            # Honest proxy for the home screen's size column: the total
+            # bytes of the project's media files that still exist on disk.
+            # None when the project has media records but none can be
+            # sized (e.g. every original was moved or deleted).
+            project["media_bytes"] = total_bytes if sized else (0 if not media_rows else None)
+        return projects
 
     def get_project(self, project_id: str) -> dict:
         row = self.db.one("SELECT * FROM projects WHERE id=?", (project_id,))
@@ -191,6 +267,18 @@ class Library:
             progress(0.45, "Transcribing speech" if _whisper_installed() else "Checking the transcription runtime")
             _raise_if_cancelled(cancel)
             speech = asr.transcribe(path, quality)
+            labelled = ((document.get("speakers") or {}).get("segments")) or []
+            if labelled and speech.get("words"):
+                # Phase 2: attach anonymous speaker-cluster labels to
+                # ASR words/segments by time overlap. When ASR is
+                # unavailable there are no words, so captions simply
+                # carry no speaker — recorded, not fabricated.
+                from splice import speakers as speakers_mod
+
+                speech = dict(speech)
+                speech["words"] = speakers_mod.attach_speakers_to_words(speech.get("words") or [], labelled)
+                speech["segments"] = speakers_mod.attach_speakers_to_captions(speech.get("segments") or [], labelled)
+                speech["speakers_attached"] = True
             document["speech"] = speech
             document["modalities"]["transcript"] = bool(speech.get("words"))
         routing = models_for(quality, self.ollama.tags() if quality != "fast" else [])
@@ -411,6 +499,44 @@ class Library:
         row = self.db.one("SELECT document_json FROM timelines WHERE project_id=? AND role='studio'", (project_id,))
         return json.loads(row["document_json"]) if row else None
 
+    def export_timeline(self, project_id: str, fmt: str) -> dict:
+        if fmt not in export_mod.FORMATS:
+            raise ValueError(f"unknown export format {fmt}")
+        timeline = self._require_timeline(project_id)
+        lookup = {}
+        for row in self.db.query("SELECT * FROM media WHERE project_id=?", (project_id,)):
+            item = self._media_row(row)
+            lookup[item["id"]] = item
+        exports = self.project_dir(project_id) / "exports"
+        suffix = "xml" if fmt == "premiere-xml" else "otio.json"
+        dest = exports / f"export-{new_id()[:8]}.{suffix}"
+        result = export_mod.export_timeline(timeline, lookup, dest, fmt)
+        self.audit("export", {"project_id": project_id, "format": fmt, "path": result["path"]})
+        return result
+
+    # -- Phase 5 autonomy layer ------------------------------------
+    def run_command(self, text: str, watch_dir=None) -> dict:
+        """One plain-language command in, one autonomous job out.
+        Returns the job record; its result is the DONE / BLOCKED
+        completion report. Raises autonomy.CommandError (a
+        ValueError) with a clarification before anything is queued
+        when the command cannot be understood."""
+        from splice import autonomy
+
+        return autonomy.run_command(self, text, watch_dir=watch_dir)
+
+    def poll_watch_folder(self, watch_dir=None, profile_id: str | None = None) -> list[dict]:
+        """One watch-folder scan: newly stable files are ingested
+        into auto-created projects and analysed; duplicates are
+        skipped and logged. Stability state lives on the watcher,
+        so repeated scans should go through one instance — this
+        convenience method builds a fresh watcher per call and is
+        meant for tests and manual triggers."""
+        from splice import autonomy
+
+        watcher = autonomy.WatchFolder(self, watch_dir, profile_id=profile_id)
+        return watcher.poll_once()
+
     def render(self, project_id: str, preset: str, progress, cancel, allow_hdr: bool = False) -> dict:
         if preset not in {"preview", "final", "hevc", "prores"}:
             raise ValueError("unknown render preset")
@@ -424,7 +550,7 @@ class Library:
         exports = self.project_dir(project_id) / "exports"
         dest = exports / f"{preset}-{new_id()[:8]}.mp4"
         progress(0.3, "Encoding")
-        result = render_mod.render_timeline(timeline, lookup, dest, self.project_dir(project_id) / "cache", preset=preset, allow_hdr=allow_hdr)
+        result = render_mod.render_timeline(timeline, lookup, dest, self.project_dir(project_id) / "cache", preset=preset, allow_hdr=allow_hdr, font_dirs=[self.data_dir / "fonts"], profile=self._render_profile_ref(project_id))
         render_id = new_id()
         self.db.exec(
             "INSERT INTO renders (id, project_id, path, preset, label, probe_json, warnings_json, created_at) VALUES (?,?,?,?,?,?,?,?)",
@@ -1050,7 +1176,7 @@ class Library:
             lookup[item["id"]] = item
         exports = self.project_dir(project_id) / "exports"
         dest = exports / f"{preset}-{new_id()[:8]}.mp4"
-        result = render_mod.render_timeline(timeline, lookup, dest, self.project_dir(project_id) / "cache", preset=preset, allow_hdr=allow_hdr)
+        result = render_mod.render_timeline(timeline, lookup, dest, self.project_dir(project_id) / "cache", preset=preset, allow_hdr=allow_hdr, font_dirs=[self.data_dir / "fonts"], profile=self._render_profile_ref(project_id))
         render_id = new_id()
         self.db.exec(
             "INSERT INTO renders (id, project_id, path, preset, label, probe_json, warnings_json, created_at) VALUES (?,?,?,?,?,?,?,?)",
@@ -1165,6 +1291,20 @@ class Library:
             (profile_id, version, payload, reason, now),
         )
 
+    def _render_profile_ref(self, project_id: str) -> dict | None:
+        """The profile a render should credit in its edit map: the
+        project's configured profile, as {id, name}. None when the
+        project has none configured or it cannot be loaded — the
+        sidecar then honestly records no profile."""
+        profile_id = self._settings(project_id).get("profile_id")
+        if not profile_id:
+            return None
+        try:
+            body = self._profile_body(profile_id)
+        except Exception:
+            return {"id": profile_id, "name": None}
+        return {"id": body.get("id") or profile_id, "name": body.get("name")}
+
     def _profile_body(self, profile_id: str) -> dict:
         row = self._require_profile(profile_id)
         document = json.loads(row["document_json"])
@@ -1236,7 +1376,7 @@ class Library:
         }
 
     def _profile_public(self, row: dict) -> dict:
-        document = json.loads(row["document_json"])
+        document = normalize_profile_document(json.loads(row["document_json"]))
         document["id"] = row["id"]
         document["name"] = row["name"]
         document["version"] = row["current_version"]
@@ -1303,6 +1443,15 @@ def seed_starters(db: DB) -> None:
 def _raise_if_cancelled(cancel) -> None:
     if cancel is not None and cancel.is_set():
         raise Cancelled()
+
+
+def _silero_available() -> bool:
+    try:
+        from splice import vad as vad_mod
+
+        return vad_mod.vad_available()
+    except Exception:
+        return False
 
 
 def _whisper_installed() -> bool:

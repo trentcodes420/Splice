@@ -1,0 +1,37 @@
+        0.02 real         0.00 user         0.01 sys
+            40697856  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                2846  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                  20  voluntary context switches
+                 175  involuntary context switches
+           199663897  instructions retired
+            82972754  cycles elapsed
+             8504112  peak memory footprint
+rendered 320x180 in 70.3 ms → /Users/trentotten/Splice./.runtime/filmcraft-eval/frame.png
+        0.08 real         0.01 user         0.02 sys
+            51871744  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+                3586  page reclaims
+                   0  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   4  voluntary context switches
+                1428  involuntary context switches
+           362679149  instructions retired
+           167346296  cycles elapsed
+            16843688  peak memory footprint

@@ -66,6 +66,8 @@ def plan_edit(
     dead_air = int(round(float(controls["cutting"]["dead_air_tolerance_ms"]) * dead_air_factor))
     pad = int(profile["storytelling"].get("keep_context_ms") or 0)
     force_preserve = wants_preserve_silence(instruction)
+    v2 = profile.get("measured_v2") or {}
+    segment_tolerances = _segment_tolerances(v2, dead_air_factor)
     removes = removal_spans(
         analysis,
         dead_air,
@@ -73,17 +75,40 @@ def plan_edit(
         bool(profile["restraint"].get("preserve_pauses_between_speech")),
         int(profile["restraint"].get("max_preserved_pause_ms") or 0),
         force_preserve,
+        segment_tolerances=segment_tolerances,
+        duration=duration,
     )
     keeps = subtract_ranges(duration, removes)
+    applied: list[dict] = []
+    not_applied: list[dict] = []
+    if segment_tolerances:
+        applied.append({"field": "cutting.segments.dead_air_tolerance_ms", "detail": "per-segment dead-air tolerance used for silence removal"})
+        keeps = _split_keeps_at_cuts(keeps, analysis.get("cuts_ms") or [])
+        applied.append({"field": "cutting.segments.target_shot_ms", "detail": "kept ranges split at the source's measured shot boundaries so timeline clips follow the reference's segment pacing"})
     zooms = place_zooms(analysis, keeps, controls["camera"], preferences)
     effects = place_effects(analysis, keeps, profile["effects"])
+    grade = _grade_effect(v2, analysis, duration)
+    if grade is not None:
+        effects = effects + [grade]
+        applied.append({"field": "color.grade_match", "detail": "eq saturation/contrast/brightness matched to the reference colour signature (approximation, labelled as such in the effect)"})
     sounds = place_sounds(keeps, profile["audio"])
-    captions = place_captions(analysis, keeps, profile["captions"], caption_scale)
+    density = ((v2.get("captions") or {}).get("density_per_minute") or {}).get("value")
+    captions = place_captions(analysis, keeps, profile["captions"], caption_scale, density_per_minute=density)
+    if density:
+        applied.append({"field": "captions.density_per_minute", "detail": f"caption groups capped at the reference density of {density} per minute"})
+    target_lufs = _target_lufs(profile, v2)
+    if (v2.get("loudness") or {}).get("target_lufs", {}).get("value") is not None:
+        applied.append({"field": "audio.loudness_target_lufs", "detail": f"render loudnorm target set to the reference's measured {target_lufs} LUFS"})
+    if zooms and (v2.get("zoom") or {}).get("status") == "measured":
+        applied.append({"field": "camera.zoom_per_minute", "detail": "zooms placed at the edge-spread-estimated rate from the reference"})
+    _record_not_applied(v2, analysis, grade, density, not_applied)
     notes = []
     if profile["captions"].get("enabled") and not captions:
         notes.append("Captions are enabled for this profile, but there is no transcript, so none were added.")
     if force_preserve:
         notes.append("Silence was kept because the instruction asked for it.")
+    if not_applied:
+        notes.append("Style v2 fields carried but not applied: " + "; ".join(f"{item['field']} ({item['reason']})" for item in not_applied))
     operations = build_operations(keeps, removes, zooms, effects, sounds, captions, model, analysis)
     return {
         "keep": keeps,
@@ -96,15 +121,110 @@ def plan_edit(
         "model": model,
         "notes": notes,
         "dead_air_tolerance_ms": dead_air,
+        "segment_dead_air_tolerance_ms": {item[0]: item[3] for item in segment_tolerances} if segment_tolerances else None,
+        "target_lufs": target_lufs,
+        "style_application": {"applied": applied, "not_applied": not_applied},
     }
 
 
-def removal_spans(analysis, dead_air, pad, preserve_between, max_preserve, force_preserve) -> list[tuple[int, int]]:
+def _segment_tolerances(v2: dict, dead_air_factor: float) -> list[tuple[str, float, float, int]]:
+    """[(name, start_fraction, end_fraction, tolerance_ms)] from a v2
+    profile, or [] for v1 profiles (global tolerance applies)."""
+    out = []
+    for segment in v2.get("segments") or []:
+        tolerance = (segment.get("dead_air_tolerance_ms") or {}).get("value")
+        if tolerance is None:
+            continue
+        out.append(
+            (
+                segment["name"],
+                float(segment["start_fraction"]),
+                float(segment["end_fraction"]),
+                int(round(float(tolerance) * dead_air_factor)),
+            )
+        )
+    return out
+
+
+def _split_keeps_at_cuts(keeps: list[tuple[int, int]], cuts: list[int]) -> list[tuple[int, int]]:
+    if not cuts:
+        return keeps
+    out = []
+    for start, end in keeps:
+        points = [start] + [int(c) for c in cuts if start + 120 <= int(c) <= end - 120] + [end]
+        out.extend(zip(points, points[1:]))
+    return out
+
+
+def _grade_effect(v2: dict, analysis: dict, duration: int) -> dict | None:
+    """Colour-grade approximation: eq values that would move the
+    source's measured signature toward the reference's. Labelled an
+    approximation — eq is a global correction, not the reference's
+    actual grade."""
+    ref = v2.get("color") or {}
+    src = analysis.get("color") or {}
+    ref_sat = (ref.get("saturation_mean") or {}).get("value")
+    src_sat = src.get("saturation_mean")
+    if ref_sat is None or not src_sat:
+        return None
+    saturation = max(0.5, min(1.8, float(ref_sat) / float(src_sat)))
+    ref_bri = (ref.get("brightness_mean") or {}).get("value")
+    src_bri = src.get("brightness_mean")
+    brightness = max(-0.2, min(0.2, float(ref_bri) - float(src_bri))) if ref_bri is not None and src_bri is not None else 0.0
+    ref_con = (ref.get("contrast_std") or {}).get("value")
+    src_con = src.get("contrast_std")
+    contrast = max(0.7, min(1.4, float(ref_con) / float(src_con))) if ref_con and src_con else 1.0
+    if abs(saturation - 1) < 0.03 and abs(brightness) < 0.01 and abs(contrast - 1) < 0.03:
+        return None
+    return {
+        "id": new_id(),
+        "type": "color",
+        "start_ms": 0,
+        "end_ms": int(duration),
+        "saturation": round(saturation, 3),
+        "brightness": round(brightness, 3),
+        "contrast": round(contrast, 3),
+        "source": "style_v2_grade_match_approximation",
+    }
+
+
+def _target_lufs(profile: dict, v2: dict) -> float:
+    measured = (v2.get("loudness") or {}).get("target_lufs", {}).get("value")
+    if measured is not None:
+        return round(max(-24.0, min(-12.0, float(measured))), 2)
+    return float((profile.get("audio") or {}).get("target_lufs") or -16.0)
+
+
+def _record_not_applied(v2: dict, analysis: dict, grade, density, not_applied: list[dict]) -> None:
+    if not v2:
+        return
+    zoom = v2.get("zoom") or {}
+    if zoom.get("status") != "measured":
+        not_applied.append({"field": "camera.zoom", "reason": (zoom.get("per_minute") or {}).get("reason") or "zoom was not identified on the reference, so no zoom rate is applied"})
+    if density is None:
+        not_applied.append({"field": "captions.density_per_minute", "reason": "caption density was not measured on the reference (needs a transcript); presence alone does not set a density"})
+    if grade is None and (v2.get("color") or {}).get("saturation_mean", {}).get("value") is not None:
+        not_applied.append({"field": "color.grade_match", "reason": "the source footage has no measured colour signature, or the signatures already match within tolerance"})
+    if (v2.get("motion") or {}).get("events_per_minute", {}).get("value") is not None:
+        not_applied.append({"field": "motion.events_per_minute", "reason": "carried as evidence; zoom/effect placement keys off the raw motion events themselves, the density figure itself has no planner consumer"})
+    pattern = (v2.get("silence") or {}).get("pattern", {}).get("value")
+    if pattern is not None:
+        not_applied.append({"field": "silence.pattern", "reason": "descriptive label; it shaped the profile's tolerances at measurement time and is not re-derived by the planner"})
+
+
+def removal_spans(analysis, dead_air, pad, preserve_between, max_preserve, force_preserve, segment_tolerances=None, duration: int = 0) -> list[tuple[int, int]]:
     speech = (analysis.get("speech") or {}).get("segments") or []
     removes = []
     for span in analysis.get("silences") or []:
         start, end = int(span["start_ms"]), int(span["end_ms"])
-        if end - start <= dead_air:
+        tolerance = dead_air
+        if segment_tolerances and duration:
+            fraction = ((start + end) / 2) / duration
+            for _name, seg_start, seg_end, seg_tolerance in segment_tolerances:
+                if seg_start <= fraction < seg_end or (fraction == 1.0 and seg_end == 1.0):
+                    tolerance = seg_tolerance
+                    break
+        if end - start <= tolerance:
             continue
         between = between_speech(start, end, speech)
         if force_preserve:
@@ -232,48 +352,82 @@ def place_sounds(keeps, audio) -> list[dict]:
     return sounds
 
 
-def place_captions(analysis, keeps, captions, caption_scale: float) -> list[dict]:
+def place_captions(analysis, keeps, captions, caption_scale: float, density_per_minute: float | None = None) -> list[dict]:
     if not captions.get("enabled"):
         return []
     words = (analysis.get("speech") or {}).get("words") or []
     if not words:
         return []
-    groups: list[list[dict]] = []
-    current: list[dict] = []
-    length = 0
-    for word in words:
-        token = str(word["text"])
-        if current and length + len(token) + 1 > 32:
+    if captions.get("grouping") == "word":
+        groups = [[word] for word in words]
+    else:
+        groups = []
+        current: list[dict] = []
+        length = 0
+        for word in words:
+            token = str(word["text"])
+            if current and length + len(token) + 1 > 32:
+                groups.append(current)
+                current = []
+                length = 0
+            current.append(word)
+            length += len(token) + 1
+        if current:
             groups.append(current)
-            current = []
-            length = 0
-        current.append(word)
-        length += len(token) + 1
-    if current:
-        groups.append(current)
     spans = timeline_spans(keeps)
     size = max(16, int(round(float(captions.get("font_size") or 42) * caption_scale)))
     placed = []
     for group in groups:
-        start = source_to_timeline(int(group[0]["start_ms"]), keeps, spans)
-        end = source_to_timeline(int(group[-1]["end_ms"]), keeps, spans, endpoint=True)
-        if start is None or end is None or end <= start:
+        mapped = []
+        for word in group:
+            start = source_to_timeline(int(word["start_ms"]), keeps, spans)
+            end = source_to_timeline(int(word["end_ms"]), keeps, spans, endpoint=True)
+            if start is None or end is None or end <= start:
+                continue
+            item = {"text": str(word["text"]), "start_ms": start, "end_ms": end}
+            if word.get("speaker"):
+                item["speaker"] = str(word["speaker"])
+            mapped.append(item)
+        if not mapped:
             continue
-        placed.append(
-            {
-                "id": new_id(),
-                "text": " ".join(str(word["text"]) for word in group),
-                "timeline_in_ms": start,
-                "timeline_out_ms": max(end, start + 120),
-                "style": {
-                    "font_size": size,
-                    "outline": 2,
-                    "color": "#FFFFFF",
-                    "margin_v": int(captions.get("margin_v") or 48),
-                    "fade": bool(captions.get("fade")),
-                },
-            }
-        )
+        style = {
+            "font_size": size,
+            "outline": 2,
+            "color": "#FFFFFF",
+            "margin_v": int(captions.get("margin_v") or 48),
+            "fade": bool(captions.get("fade")),
+        }
+        if captions.get("font_family"):
+            style["font_family"] = str(captions["font_family"])
+        caption = {
+            "id": new_id(),
+            "text": " ".join(word["text"] for word in mapped),
+            "timeline_in_ms": mapped[0]["start_ms"],
+            "timeline_out_ms": max(mapped[-1]["end_ms"], mapped[0]["start_ms"] + 120),
+            "words": mapped,
+            "style": style,
+        }
+        # Speaker label (anonymous cluster) when at least half the
+        # caption's labelled words agree on one speaker.
+        labelled = [word["speaker"] for word in mapped if word.get("speaker")]
+        if labelled:
+            modal = max(set(labelled), key=labelled.count)
+            if labelled.count(modal) * 2 >= len(labelled):
+                caption["speaker"] = modal
+        placed.append(caption)
+    if density_per_minute and placed:
+        # Caption density target (from a measured reference): thin the
+        # groups evenly so the placed density does not exceed the
+        # reference's. Used by long-form edits and by clip edits alike
+        # (services.plan_edit call for a clip window goes through here).
+        timeline_ms = sum(end - start for start, end in keeps)
+        allowed = max(1, int(round(float(density_per_minute) * timeline_ms / 60000)))
+        if len(placed) > allowed:
+            if allowed == 1:
+                placed = placed[:1]
+            else:
+                picks = sorted({round(i * (len(placed) - 1) / (allowed - 1)) for i in range(allowed)})
+                placed = [placed[i] for i in picks]
     return placed
 
 

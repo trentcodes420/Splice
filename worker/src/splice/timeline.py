@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import copy
 
+from splice import caption_presets, text_style
 from splice.planner import reframe_size, timeline_spans
 from splice.util import new_id
 
@@ -23,8 +24,11 @@ IMPLEMENTED = {
     "InsertClip",
     "SetTrackState",
     "UpdateCaption",
+    "SplitCaption",
+    "MergeCaptions",
+    "MoveClip",
 }
-NOT_IMPLEMENTED = {"AddTransition", "AddAudioAutomation", "AddOverlay", "MoveClip"}
+NOT_IMPLEMENTED = {"AddTransition", "AddAudioAutomation", "AddOverlay"}
 
 
 def build_timeline(media: dict, decision: dict, sequence: dict | None = None) -> dict:
@@ -154,6 +158,13 @@ def validate_operation(raw: dict, duration_ms: int | None = None) -> dict:
         raise ValueError("unsupported aspect")
     if kind == "InsertClip" and not params.get("media_id"):
         raise ValueError("InsertClip needs params.media_id")
+    if kind == "MoveClip":
+        if not params.get("clip_id"):
+            raise ValueError("MoveClip needs params.clip_id")
+        target = params.get("timeline_in_ms", raw.get("start_ms"))
+        if target is None or int(target) < 0:
+            raise ValueError("MoveClip needs a non-negative target time")
+        params["timeline_in_ms"] = int(target)
     return {
         "id": raw.get("id") or new_id(),
         "type": kind,
@@ -195,6 +206,7 @@ def apply_operation(document: dict, raw: dict, duration_ms: int | None = None) -
                 "timeline_in_ms": operation["start_ms"],
                 "timeline_out_ms": operation["end_ms"],
                 "style": operation["params"].get("style") or {"font_size": 42, "outline": 2, "color": "#FFFFFF"},
+                "words": list(operation["params"].get("words") or []),
             }
         )
     elif kind == "AddSoundEffect":
@@ -221,6 +233,12 @@ def apply_operation(document: dict, raw: dict, duration_ms: int | None = None) -
         _set_track_state(timeline, operation)
     elif kind == "UpdateCaption":
         _update_caption(timeline, operation)
+    elif kind == "SplitCaption":
+        _split_caption(timeline, operation)
+    elif kind == "MergeCaptions":
+        _merge_captions(timeline, operation)
+    elif kind == "MoveClip":
+        _move_clip(timeline, operation)
     elif kind == "RetainRange":
         raise ValueError("RetainRange is produced by the planner. Rebuild the edit to change kept ranges.")
     timeline["revision"] = int(timeline.get("revision") or 0) + 1
@@ -424,6 +442,44 @@ def _trim(timeline: dict, operation: dict) -> None:
     raise ValueError("clip not found")
 
 
+def _move_clip(timeline: dict, operation: dict) -> None:
+    clip_id = operation["params"].get("clip_id")
+    new_in = int(operation["params"]["timeline_in_ms"])
+    _require_unlocked(timeline, clip_id)
+    for item in timeline["tracks"]:
+        for clip in item["clips"]:
+            if clip["id"] != clip_id:
+                continue
+            duration = int(clip["timeline_out_ms"]) - int(clip["timeline_in_ms"])
+            new_out = new_in + duration
+            for other in item["clips"]:
+                if other["id"] == clip_id:
+                    continue
+                if new_in < int(other["timeline_out_ms"]) and int(other["timeline_in_ms"]) < new_out:
+                    raise ValueError("move would overlap another clip on the track")
+            delta = new_in - int(clip["timeline_in_ms"])
+            clip["timeline_in_ms"] = new_in
+            clip["timeline_out_ms"] = new_out
+            item["clips"].sort(key=lambda entry: int(entry["timeline_in_ms"]))
+            if delta:
+                _move_linked(timeline, clip_id, delta)
+            return
+    raise ValueError("clip not found")
+
+
+def _move_linked(timeline: dict, clip_id: str, delta: int) -> None:
+    for item in timeline["tracks"]:
+        matches = [clip for clip in item["clips"] if clip.get("linked_clip_id") == clip_id]
+        if not matches:
+            continue
+        if item.get("locked"):
+            raise ValueError("track is locked")
+        for clip in matches:
+            clip["timeline_in_ms"] = int(clip["timeline_in_ms"]) + delta
+            clip["timeline_out_ms"] = int(clip["timeline_out_ms"]) + delta
+        item["clips"].sort(key=lambda entry: int(entry["timeline_in_ms"]))
+
+
 def _reframe(timeline: dict, aspect: str) -> None:
     if aspect == "source":
         timeline["sequence"] = {"aspect": "source", "width": timeline["width"], "height": timeline["height"], "crop_mode": "center"}
@@ -460,9 +516,16 @@ def _update_caption(timeline: dict, operation: dict) -> None:
             if "text" in params:
                 clip["text"] = str(params.get("text") or "")
             style = clip.setdefault("style", {})
-            for key in ("font_size", "color", "outline", "fade", "margin_v"):
+            for key in ("font_size", "font_family", "color", "outline", "fade", "margin_v", "shadow", "motion", "preset_id", "animations", "alignment", "bold", "background", "background_color", "highlight_color", "outline_color", "text_transform",
+                        # Stage 8 professional text controls (spec section 9).
+                        # Unsupported keys are copied too, so validation
+                        # below raises on them instead of dropping silently.
+                        *text_style.STYLE_KEYS, *text_style.UNSUPPORTED_KEYS):
                 if key in params:
                     style[key] = params[key]
+            # Stage 8 gate: a bad or unsupported control fails the
+            # operation (the timeline copy is discarded), never a render.
+            text_style.validate_style(caption_presets.apply_preset(style) if style.get("preset_id") else style)
             if "timeline_in_ms" in params:
                 clip["timeline_in_ms"] = int(params["timeline_in_ms"])
             if "timeline_out_ms" in params:
@@ -471,6 +534,73 @@ def _update_caption(timeline: dict, operation: dict) -> None:
                 raise ValueError("caption duration is empty")
             return
     raise ValueError("caption not found")
+
+
+def _split_caption(timeline: dict, operation: dict) -> None:
+    clip_id = operation["params"].get("clip_id")
+    if not clip_id:
+        raise ValueError("SplitCaption needs params.clip_id")
+    at = int(operation["start_ms"])
+    _require_unlocked(timeline, clip_id)
+    for item in timeline["tracks"]:
+        if item["kind"] != "captions":
+            continue
+        for index, clip in enumerate(item["clips"]):
+            if clip["id"] != clip_id:
+                continue
+            start = int(clip["timeline_in_ms"])
+            end = int(clip["timeline_out_ms"])
+            if not start < at < end:
+                raise ValueError("split is outside the caption")
+            words = list(clip.get("words") or [])
+            if words:
+                left = [word for word in words if int(word["end_ms"]) <= at]
+                right = [word for word in words if int(word["start_ms"]) >= at]
+                if not left or not right:
+                    raise ValueError("split misses the caption words")
+                clip["words"] = left
+                clip["text"] = " ".join(str(word["text"]) for word in left)
+                clip["timeline_out_ms"] = int(left[-1]["end_ms"])
+                item["clips"].insert(index + 1, _caption_copy(clip, right, at if int(right[0]["start_ms"]) < at else int(right[0]["start_ms"]), end))
+            else:
+                clip["timeline_out_ms"] = at
+                item["clips"].insert(index + 1, _caption_copy(clip, [], at, end))
+            return
+    raise ValueError("caption not found")
+
+
+def _merge_captions(timeline: dict, operation: dict) -> None:
+    ids = list(operation["params"].get("clip_ids") or [])
+    if len(ids) != 2:
+        raise ValueError("MergeCaptions needs two clip ids")
+    for clip_id in ids:
+        _require_unlocked(timeline, clip_id)
+    for item in timeline["tracks"]:
+        if item["kind"] != "captions":
+            continue
+        chosen = [clip for clip in item["clips"] if clip["id"] in ids]
+        if len(chosen) != 2:
+            continue
+        chosen.sort(key=lambda clip: int(clip["timeline_in_ms"]))
+        first, second = chosen
+        words = list(first.get("words") or []) + list(second.get("words") or [])
+        first["words"] = words
+        first["text"] = " ".join(part for part in (str(first.get("text") or ""), str(second.get("text") or "")) if part).strip()
+        first["timeline_out_ms"] = max(int(first["timeline_out_ms"]), int(second["timeline_out_ms"]))
+        item["clips"] = [clip for clip in item["clips"] if clip["id"] != second["id"]]
+        return
+    raise ValueError("caption not found")
+
+
+def _caption_copy(source: dict, words: list[dict], start: int, end: int) -> dict:
+    return {
+        "id": new_id(),
+        "text": " ".join(str(word["text"]) for word in words) if words else str(source.get("text") or ""),
+        "timeline_in_ms": start,
+        "timeline_out_ms": end,
+        "style": copy.deepcopy(source.get("style") or {}),
+        "words": words,
+    }
 
 
 def _require_unlocked(timeline: dict, clip_id: str | None) -> None:

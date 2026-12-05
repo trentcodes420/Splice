@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { Eye, EyeOff, Lock, LockOpen, Magnet, MousePointer2, Scissors, Volume2, VolumeX, ZoomIn, ZoomOut } from "lucide-react";
+import { Eye, EyeOff, Lock, LockOpen, Magnet, Volume2, VolumeX, ZoomIn, ZoomOut } from "lucide-react";
 import { api, fmtTimecode, type Clip, type Media, type Timeline, type Track } from "../api";
 import { slicePeaks, Waveform } from "./waveform";
 
@@ -26,6 +26,7 @@ export function TimelineView({
   onOperate,
   readOnly,
   playing,
+  tool: toolProp,
 }: {
   timeline: Timeline;
   duration: number;
@@ -39,11 +40,12 @@ export function TimelineView({
   onOperate?: (body: Record<string, unknown>) => Promise<Timeline | void>;
   readOnly?: boolean;
   playing?: boolean;
+  tool?: "select" | "razor";
 }) {
   const scroller = useRef<HTMLDivElement>(null);
   const [pps, setPps] = useState(90);
   const [snap, setSnap] = useState(true);
-  const [tool, setTool] = useState<"select" | "razor">("select");
+  const tool = toolProp ?? "select";
   const [trackHeight, setTrackHeight] = useState(52);
   const [markerNote, setMarkerNote] = useState("Marker");
   const [view, setView] = useState({ left: 0, width: 800 });
@@ -189,8 +191,6 @@ export function TimelineView({
     <div className="timeline-view">
       {!readOnly && (
         <div className="toolbar">
-          <button type="button" className={tool === "select" ? "icon on" : "icon"} title="Select" aria-label="Select" onClick={() => setTool("select")}><MousePointer2 size={15} /></button>
-          <button type="button" className={tool === "razor" ? "icon on" : "icon"} title="Razor" aria-label="Razor" onClick={() => setTool("razor")}><Scissors size={15} /></button>
           <button type="button" disabled={!selected.length} onClick={() => void splitAt(playheadMs)}>Split</button>
           <button type="button" disabled={!selected.length} onClick={() => void ripple(selected)}>Ripple</button>
           <button type="button" className={snap ? "icon on" : "icon"} title={snap ? "Snapping on" : "Snapping off"} aria-label="Snapping" onClick={() => setSnap((value) => !value)}><Magnet size={15} /></button>
@@ -245,6 +245,7 @@ export function TimelineView({
               >
                 {track.clips.filter(visible).map((clip) => {
                   const shown = preview?.id === clip.id ? preview : { inMs: clip.timeline_in_ms, outMs: clip.timeline_out_ms };
+                  const poster = track.kind === "video" && clip.media_id ? posters[clip.media_id] : "";
                   const label = clip.text || (clip.media_id && names.get(clip.media_id)) || clip.role || track.name;
                   const wave = clip.media_id && peaks[clip.media_id] && track.kind === "audio"
                     ? slicePeaks(peaks[clip.media_id], durations[clip.media_id] || 1, clip.source_in_ms || 0, clip.source_out_ms || 0)
@@ -252,8 +253,8 @@ export function TimelineView({
                   return (
                     <div
                       key={clip.id}
-                      className={`clip ${tone(track, clip)} ${track.kind === "video" && clip.media_id && posters[clip.media_id] ? "has-thumb" : ""} ${selected.includes(clip.id) ? "on" : ""}`}
-                      style={{ left: (shown.inMs / 1000) * pps, width: Math.max(8, ((shown.outMs - shown.inMs) / 1000) * pps) }}
+                      className={`clip ${tone(track, clip)} ${poster ? "filmstrip" : ""} ${selected.includes(clip.id) ? "on" : ""}`}
+                      style={{ left: (shown.inMs / 1000) * pps, width: Math.max(8, ((shown.outMs - shown.inMs) / 1000) * pps), backgroundImage: poster ? `url("${poster}")` : undefined }}
                       title={label}
                       onPointerDown={(event) => {
                         if (readOnly || !onOperate) {
@@ -277,7 +278,6 @@ export function TimelineView({
                         onSelect([clip.id]);
                       }}
                     >
-                      {track.kind === "video" && clip.media_id && posters[clip.media_id] && <img className="clip-thumb" alt="" src={posters[clip.media_id]} />}
                       <em>{label}</em>
                       {wave.length > 0 && <Waveform peaks={wave} />}
                     </div>
@@ -292,7 +292,7 @@ export function TimelineView({
           <div className="playhead" style={{ left: HEADER + (playheadMs / 1000) * pps }} />
         </div>
       </div>
-      {!readOnly && <p className="muted fine" style={{ padding: "4px 8px" }}>Moving a whole clip to a new time is not implemented. Drag an edge to trim. Live audio meters are not implemented.</p>}
+      {!readOnly && <p className="muted fine" style={{ padding: "4px 8px" }}>Moving a whole clip is not implemented. Drag an edge to trim.</p>}
     </div>
   );
 }

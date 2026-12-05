@@ -57,7 +57,53 @@ def empty_body() -> dict:
         "restraint": {"preserve_pauses_between_speech": False, "max_preserved_pause_ms": 0},
         "confidence": {"cutting": 0.3, "camera": 0.0, "captions": 0.0, "notes": "Template until a reference is measured."},
         "evidence": None,
+        "measured_v2": None,
     }
+
+
+def normalize_profile_document(document) -> dict:
+    """Fill documented defaults for any missing/misshaped profile fields.
+
+    Read-time safety net: a profile document stored by ANY build of the
+    worker (an older seed, a hand-edited import, a partial blend) must
+    reach the desktop UI in the full shape it renders — description a
+    string, genres/formats/references/conflicts as lists, and every
+    category section (cutting, camera, effects, captions, audio, humor,
+    storytelling, restraint, confidence) as a dict carrying its
+    documented keys. Stored values win wherever they are present and
+    well-typed; unknown extra keys (measured data, blend info, name)
+    pass through untouched. The stored document is never modified —
+    this only shapes what the API returns.
+    """
+    stored = document if isinstance(document, dict) else {}
+    normalized = empty_body()
+    for key, default in list(normalized.items()):
+        if key not in stored:
+            continue
+        value = stored[key]
+        if isinstance(default, dict):
+            if isinstance(value, dict):
+                merged = copy.deepcopy(default)
+                merged.update(value)
+                normalized[key] = merged
+        elif isinstance(default, list):
+            if isinstance(value, list):
+                normalized[key] = value
+        else:
+            normalized[key] = value
+    # references/conflicts are mapped over by the UI: keep only dicts.
+    for key in ("references", "conflicts"):
+        normalized[key] = [item for item in normalized.get(key) or [] if isinstance(item, dict)]
+    for key in ("genres", "formats"):
+        normalized[key] = [str(item) for item in normalized.get(key) or []]
+    if not isinstance(normalized.get("description"), str):
+        normalized["description"] = ""
+    if normalized.get("form") not in {"short", "long"}:
+        normalized["form"] = "long"
+    for key, value in stored.items():
+        if key not in normalized:
+            normalized[key] = value
+    return normalized
 
 
 def starters() -> list[tuple[str, str, dict]]:
@@ -170,13 +216,114 @@ def starters() -> list[tuple[str, str, dict]]:
     return built
 
 
+PROFILE_VERSION = 2
+
+
+def _field(value, confidence, source: str = "measured") -> dict:
+    """One v2 measured field with its provenance."""
+    return {"value": value, "confidence": confidence, "source": source}
+
+
+def measured_v2(analysis: dict) -> dict:
+    """Build the v2 style-transfer block from an analysis document.
+
+    Every field carries value + confidence + source. Fields that
+    cannot be measured honestly (zoom on non-static footage, caption
+    density without a transcript) are recorded as not_identified /
+    not_measured with the reason — never filled with a guess.
+    """
+    duration = int(analysis.get("duration_ms") or 0)
+    segments = []
+    for segment in analysis.get("pacing_segments") or []:
+        median = segment.get("median_shot_ms")
+        # Boundary provenance from the analysis (Phase 3B): sidecar
+        # truth, frame difference, or audio joins — each with its own
+        # confidence. Fabricated/legacy segments without provenance
+        # keep the v2 defaults ("measured", 1.0).
+        seg_source = segment.get("source") or "measured"
+        seg_conf = segment.get("confidence")
+        if seg_conf is None:
+            seg_conf = 1.0 if median else None
+        tolerance = max(300, min(8000, int(median * 0.5))) if median else None
+        segments.append(
+            {
+                "name": segment["name"],
+                "start_fraction": segment["start_fraction"],
+                "end_fraction": segment["end_fraction"],
+                "median_shot_ms": _field(median, seg_conf if median else None, seg_source if median else "not_measured"),
+                "mean_shot_ms": _field(segment.get("mean_shot_ms"), seg_conf if segment.get("mean_shot_ms") else None, seg_source if segment.get("mean_shot_ms") else "not_measured"),
+                "cut_rate_per_minute": _field(segment.get("cut_rate_per_minute"), seg_conf),
+                "shot_count": segment.get("shot_count"),
+                "dead_air_tolerance_ms": _field(tolerance, 0.8 if tolerance else None, "derived_from_median_shot" if tolerance else "not_measured"),
+            }
+        )
+    silence = analysis.get("silence_pattern") or {}
+    motion = analysis.get("motion_density") or {}
+    color = analysis.get("color") or {}
+    zoom = analysis.get("zoom_evidence") or {}
+    captions_ref = analysis.get("reference_captions") or {}
+    words = ((analysis.get("speech") or {}).get("words")) or []
+    caption_density = None
+    caption_density_field = _field(None, None, "not_measured")
+    if words and duration:
+        groups = 0
+        length = 0
+        for word in words:
+            token = str(word.get("text") or "")
+            if length and length + len(token) + 1 > 32:
+                groups += 1
+                length = 0
+            length += len(token) + 1
+        if length:
+            groups += 1
+        caption_density = round(groups / (duration / 60000), 3)
+        caption_density_field = _field(caption_density, 0.8)
+    zoom_field = (
+        _field(zoom.get("zoom_per_minute"), zoom.get("confidence", 0.5))
+        if zoom.get("status") == "measured"
+        else {"value": None, "confidence": None, "source": "not_identified", "reason": zoom.get("reason") or "zoom could not be measured on this reference"}
+    )
+    return {
+        "version": PROFILE_VERSION,
+        "segments": segments,
+        "silence": {
+            "ratio": _field(silence.get("silence_ratio"), 1.0 if silence else None, "measured" if silence else "not_measured"),
+            "mean_pause_ms": _field(silence.get("mean_pause_ms"), 1.0 if silence.get("mean_pause_ms") else None, "measured" if silence.get("mean_pause_ms") else "not_measured"),
+            "pattern": _field(silence.get("pattern"), 0.8 if silence else None, "derived" if silence else "not_measured"),
+        },
+        "loudness": {
+            "target_lufs": _field(analysis.get("loudness_lufs"), 1.0 if analysis.get("loudness_lufs") is not None else None, "measured" if analysis.get("loudness_lufs") is not None else "not_measured"),
+        },
+        "motion": {
+            "events_per_minute": _field(motion.get("events_per_minute"), 1.0 if motion else None, "measured" if motion else "not_measured"),
+            "coverage_ratio": _field(motion.get("coverage_ratio"), 1.0 if motion else None, "measured" if motion else "not_measured"),
+        },
+        "zoom": {
+            "status": zoom.get("status") or "not_identified",
+            "per_minute": zoom_field,
+            "mean_abs_scale_rate_per_second": _field(zoom.get("mean_abs_scale_rate_per_second"), zoom.get("confidence") if zoom.get("status") == "measured" else None, "measured" if zoom.get("status") == "measured" else "not_identified"),
+            "candidates": zoom.get("candidates") or [],
+            "method": zoom.get("method"),
+        },
+        "color": {
+            "saturation_mean": _field(color.get("saturation_mean"), color.get("confidence", 0.9) if color else None, "measured" if color else "not_measured"),
+            "brightness_mean": _field(color.get("brightness_mean"), color.get("confidence", 0.9) if color else None, "measured" if color else "not_measured"),
+            "contrast_std": _field(color.get("contrast_std"), color.get("confidence", 0.9) if color else None, "measured" if color else "not_measured"),
+        },
+        "captions": {
+            "burned_in_present": _field(captions_ref.get("present"), captions_ref.get("confidence"), captions_ref.get("source", "not_measured") if captions_ref else "not_measured"),
+            "density_per_minute": caption_density_field,
+        },
+    }
+
+
 def profile_from_analysis(name: str, analysis: dict, media_id: str) -> dict:
     if not analysis["modalities"].get("video"):
         raise ValueError("a style profile needs analyzed video, not metadata alone")
     body = empty_body()
     body["form"] = "short" if int(analysis["duration_ms"]) <= 90_000 else "long"
     body["name"] = name
-    body["description"] = "Measured from a local reference. Cuts and loudness are measurements. Zooms and captions were not inferred."
+    body["description"] = "Measured from a local reference (profile v2). Pacing segments, silence pattern, loudness, motion density and colour signature are measurements. Zoom is an edge-spread estimate only where a static-ish shot supports it, otherwise not_identified. Caption presence is block detection; caption density needs a transcript."
     shots = analysis["shots_ms"] or [analysis["duration_ms"]]
     median = int(statistics.median(shots))
     mean = int(round(sum(shots) / len(shots)))
@@ -202,32 +349,57 @@ def profile_from_analysis(name: str, analysis: dict, media_id: str) -> dict:
             "rule": rule,
         }
     )
-    body["camera"].update(
-        {
-            "zoom_per_minute": 0.0,
-            "source": "not_identified",
-            "note": "Frame differences cannot separate an editorial zoom from gameplay camera movement, so this profile does not add zooms.",
-        }
-    )
+    v2 = measured_v2(analysis)
+    body["measured_v2"] = v2
+    zoom_v2 = v2["zoom"]
+    if zoom_v2["status"] == "measured" and zoom_v2["per_minute"]["value"]:
+        body["camera"].update(
+            {
+                "zoom_per_minute": float(zoom_v2["per_minute"]["value"]),
+                "source": "measured_edge_spread",
+                "note": "Zoom rate estimated from edge-spread trends on static-ish shots (confidence 0.5). It is an estimate, not a direct observation of editorial intent.",
+            }
+        )
+    else:
+        body["camera"].update(
+            {
+                "zoom_per_minute": 0.0,
+                "source": "not_identified",
+                "note": "Frame differences cannot separate an editorial zoom from gameplay camera movement, and no static-ish shot showed a measurable scale trend, so this profile does not add zooms.",
+            }
+        )
     body["captions"]["enabled"] = False
     body["captions"]["source"] = "not_present"
     body["audio"]["measured_lufs"] = analysis.get("loudness_lufs")
+    if analysis.get("loudness_lufs") is not None:
+        # The render loudness target follows the reference's measured
+        # integrated loudness, clamped to a sane delivery range.
+        body["audio"]["target_lufs"] = round(max(-24.0, min(-12.0, float(analysis["loudness_lufs"]))), 2)
     body["audio"]["source"] = "measured" if analysis.get("loudness_lufs") is not None else "unavailable"
     body["audio"]["sfx_per_minute"] = 0.0
     body["storytelling"]["keep_context_ms"] = 100
     body["references"] = [{"media_id": media_id, "weight": 1, "modalities": analysis["modalities"]}]
     body["confidence"] = {
-        "cutting": 1.0,
-        "camera": 0.0,
-        "captions": 0.0,
-        "notes": "Cut timing and loudness were measured. Zoom, caption, and sound-effect rates were not inferred.",
+        "cutting": (analysis.get("pacing_source") or {}).get("confidence") if (analysis.get("pacing_source") or {}).get("confidence") is not None else 1.0,
+        "camera": 0.5 if v2["zoom"]["status"] == "measured" else 0.0,
+        "captions": 0.8 if v2["captions"]["density_per_minute"]["value"] else 0.0,
+        "color": 0.9 if analysis.get("color") else 0.0,
+        "notes": "Per-field confidence and provenance live in measured_v2. Zoom is estimated only from static-ish shots; caption density only from a transcript.",
     }
+    pacing_source = analysis.get("pacing_source") or {"source": "frame_difference", "confidence": 1.0}
     body["evidence"] = {
         "cuts_ms": analysis["cuts_ms"],
+        "joins_ms": analysis.get("joins_ms") or [],
+        "segment_boundaries_ms": analysis.get("segment_boundaries_ms") or analysis["cuts_ms"],
         "shots_ms": shots,
         "sample_fps": analysis["sample_fps"],
-        "detector": "frame_difference",
+        "detector": pacing_source.get("source") or "frame_difference",
+        "pacing_source": pacing_source,
+        "edit_map": analysis.get("edit_map"),
         "loudness_lufs": analysis.get("loudness_lufs"),
+        "pacing_segments": analysis.get("pacing_segments"),
+        "color": analysis.get("color"),
+        "zoom_evidence_status": (analysis.get("zoom_evidence") or {}).get("status"),
     }
     return body
 
